@@ -8,9 +8,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/Auth";
-import { AddModelForm } from "../../forms/AddModelForm";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { setDialogMessage, setShowDialog } from "../../redux/slices/uiSlice";
 import { updateSelectedModelByRole } from "../../redux/thunks/updateSelectedModelByRole";
 import { getMetaKeyLabel, isMetaEquivalentKeyPressed } from "../../util";
 import { CONFIG_ROUTES } from "../../util/navigation";
@@ -209,24 +207,6 @@ function ModelSelect() {
     };
   }, [options, selectedModel]);
 
-  function onClickAddModel(e: MouseEvent) {
-    e.stopPropagation();
-    e.preventDefault();
-
-    closeDropDown(buttonRef.current);
-
-    dispatch(setShowDialog(true));
-    dispatch(
-      setDialogMessage(
-        <AddModelForm
-          onDone={() => {
-            dispatch(setShowDialog(false));
-          }}
-        />,
-      ),
-    );
-  }
-
   function onClickConfigureModels(e: React.MouseEvent) {
     e.stopPropagation();
     e.preventDefault();
@@ -315,11 +295,7 @@ function ModelSelect() {
                   <Divider className="!mb-0" />
                   <ListboxOption
                     key={options.length}
-                    onClick={
-                      SECURE_BUILD_CONFIGURATION_LOCKED
-                        ? undefined
-                        : onClickAddModel
-                    }
+                    onClick={undefined}
                     value={"addModel" as any}
                     fontSizeModifier={-2}
                     className={`px-2 py-2 ${SECURE_BUILD_CONFIGURATION_LOCKED ? "cursor-not-allowed opacity-50" : ""}`}

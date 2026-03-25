@@ -41,10 +41,10 @@ function getContentsForNewBlock(blockType: BlockType): ConfigYaml {
     case "models":
       configYaml.models = [
         {
-          provider: "anthropic",
-          model: "claude-sonnet-4-5",
-          apiKey: "${{ secrets.ANTHROPIC_API_KEY }}",
-          name: "Claude Sonnet 4.5",
+          provider: "ollama",
+          model: "qwen3.5:35b",
+          apiBase: "http://127.0.0.1:11434",
+          name: "Local Ollama Model",
           roles: ["chat", "edit"],
         },
       ];
@@ -56,7 +56,7 @@ function getContentsForNewBlock(blockType: BlockType): ConfigYaml {
       configYaml.docs = [
         {
           name: "New docs",
-          startUrl: "https://docs.continue.dev",
+          startUrl: "http://127.0.0.1/docs",
         },
       ];
       break;

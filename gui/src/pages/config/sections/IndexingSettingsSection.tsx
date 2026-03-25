@@ -92,15 +92,7 @@ export function IndexingSettingsSection() {
               Indexing has been deprecated
             </div>
             <div className="mt-1 text-xs">
-              Learn how to{" "}
-              <a
-                href="https://docs.continue.dev/guides/codebase-documentation-awareness"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-inherit underline hover:brightness-125"
-              >
-                make your agent aware of your codebase and documentation
-              </a>
+              Use local codebase indexing only when required by your workflow.
             </div>
           </div>
           <Divider className="border-inherit" />

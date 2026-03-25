@@ -8,7 +8,7 @@ import {
   prevFilepaths,
 } from "./autocomplete/util/openedFilesLruCache";
 import { ConfigHandler } from "./config/ConfigHandler";
-import { addModel, deleteModel } from "./config/util";
+import { deleteModel } from "./config/util";
 import { getAuthUrlForTokenPage } from "./control-plane/auth/index";
 import { getControlPlaneEnv } from "./control-plane/env";
 import { DevDataSqliteDb } from "./data/devdataSqlite";
@@ -51,7 +51,6 @@ import {
 import { ConfigYaml } from "@continuedev/config-yaml";
 import { getDiffFn, GitDiffCache } from "./autocomplete/snippets/gitDiffCache";
 import { stringifyMcpPrompt } from "./commands/slash/mcpSlashCommand";
-import { createNewAssistantFile } from "./config/createNewAssistantFile";
 import {
   isColocatedRulesFile,
   isContinueAgentConfigFile,
@@ -64,10 +63,6 @@ import {
   setupQuickstartConfig,
 } from "./config/onboarding";
 import { SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE } from "./config/secure/secureConfig";
-import {
-  createNewGlobalRuleFile,
-  createNewWorkspaceBlockFile,
-} from "./config/workspace/workspaceBlocks";
 import { MCPManagerSingleton } from "./context/mcp/MCPManagerSingleton";
 import { performAuth, removeMCPAuth } from "./context/mcp/MCPOauth";
 import { setMdmLicenseKey } from "./control-plane/mdm/mdm";

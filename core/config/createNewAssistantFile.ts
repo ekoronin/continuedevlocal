@@ -2,28 +2,23 @@ import { IDE } from "..";
 import { joinPathsToUri } from "../util/uri";
 
 const DEFAULT_ASSISTANT_FILE = `# This is an example configuration file
-# To learn more, see the full config.yaml reference: https://docs.continue.dev/reference
+# This secure build uses preconfigured local resources only.
 
 name: Example Config
 version: 1.0.0
 schema: v1
 
-# Define which models can be used
-# https://docs.continue.dev/customization/models
+# Define which local models can be used
 models:
-  - name: my gpt-5
-    provider: openai
-    model: gpt-5
-    apiKey: YOUR_OPENAI_API_KEY_HERE
-  - uses: ollama/qwen2.5-coder-7b
-  - uses: anthropic/claude-4-sonnet
-    with:
-      ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+  - name: my local model
+    provider: ollama
+    model: qwen3.5:35b
+    apiBase: http://127.0.0.1:11434
 
 # MCP Servers that Continue can access
-# https://docs.continue.dev/customization/mcp-tools
 mcpServers:
-  - uses: anthropic/memory-mcp
+  - name: local-mcp
+    command: /path/to/local-mcp-server
 `;
 
 export async function createNewAssistantFile(

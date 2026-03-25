@@ -1,11 +1,5 @@
-import {
-  ArrowPathIcon,
-  ArrowTopRightOnSquareIcon,
-} from "@heroicons/react/24/outline";
-import { useContext, useEffect, useState } from "react";
-import { StyledActionButton } from "../..";
-import { IdeMessengerContext } from "../../../context/IdeMessenger";
-import { providers } from "../../../pages/AddNewModel/configs/providers";
+import { ArrowPathIcon } from "@heroicons/react/24/outline";
+import { useEffect, useState } from "react";
 import { OllamaConnectionStatuses } from "../utils";
 import OllamaCompletedStep from "./OllamaCompletedStep";
 
@@ -13,11 +7,7 @@ interface OllamaStatusProps {
   isOllamaConnected: boolean;
 }
 
-const downloadUrl = providers.ollama!.downloadUrl!;
-
 export function OllamaStatus({ isOllamaConnected }: OllamaStatusProps) {
-  const ideMessenger = useContext(IdeMessengerContext);
-
   const [status, setStatus] = useState<OllamaConnectionStatuses>(
     OllamaConnectionStatuses.WaitingToDownload,
   );
@@ -29,20 +19,12 @@ export function OllamaStatus({ isOllamaConnected }: OllamaStatusProps) {
     }
   }, [status, isOllamaConnected]);
 
-  function onClickDownload() {
-    ideMessenger.post("openUrl", downloadUrl);
-    setStatus(OllamaConnectionStatuses.Downloading);
-  }
-
   switch (status) {
     case OllamaConnectionStatuses.WaitingToDownload:
       return (
-        <StyledActionButton onClick={onClickDownload}>
-          <p className="text-link mr-1 line-clamp-1 text-sm underline">
-            {downloadUrl}
-          </p>
-          <ArrowTopRightOnSquareIcon width={16} height={16} />
-        </StyledActionButton>
+        <div className="text-sm">
+          Install Ollama locally on this machine, then start the local service.
+        </div>
       );
     case OllamaConnectionStatuses.Downloading:
       return (
