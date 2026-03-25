@@ -143,7 +143,7 @@ describe("TelemetryProviders", () => {
       expect(mockPosthog.init).toHaveBeenCalledWith(
         "phc_JS6XFROuNbhJtVCEdTSYk6gl5ArRrTNMpCcguAXlSPs",
         expect.objectContaining({
-          api_host: "https://app.posthog.com",
+          api_host: "EXTERNAL_URL_REMOVED",
           disable_session_recording: true,
           autocapture: false,
           capture_pageleave: false,
@@ -156,7 +156,7 @@ describe("TelemetryProviders", () => {
       // Verify Sentry initialization
       expect(mockSentry.init).toHaveBeenCalledWith(
         expect.objectContaining({
-          dsn: "https://fe99934dcdc537d84209893a3f96a196@o4505462064283648.ingest.us.sentry.io/4508184596054016",
+          dsn: "EXTERNAL_URL_REMOVED",
           environment: "development",
           tracesSampleRate: 0.25,
         }),

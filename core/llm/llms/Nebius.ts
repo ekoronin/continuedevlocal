@@ -5,7 +5,7 @@ import OpenAI from "./OpenAI";
 class Nebius extends OpenAI {
   static providerName = "nebius";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.studio.nebius.ai/v1/",
+    apiBase: "EXTERNAL_URL_REMOVED",
     useLegacyCompletionsEndpoint: false,
   };
 

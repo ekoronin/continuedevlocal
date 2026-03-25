@@ -40,10 +40,10 @@ packaging it in a binary in the `binary` directory. Communication occurs over st
 ### IDE Installation
 
 Continue is built with JDK version 17 (as specified in [`./build.gradle.kts`](./build.gradle.kts)), which can be
-downloaded from [Oracle](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html).
+downloaded from [Oracle](EXTERNAL_URL_REMOVED).
 
 We recommend using IntelliJ IDEA, which you can download from
-the [JetBrains website](https://www.jetbrains.com/idea/download).
+the [JetBrains website](EXTERNAL_URL_REMOVED).
 
 Both Ultimate and Community (free) editions are suitable for this project, although Ultimate has better debugging (see
 notes below).
@@ -54,16 +54,16 @@ notes below).
 
 #### Recommended plugins
 
-- [Thread Access Info](https://plugins.jetbrains.com/plugin/16815-thread-access-info) - adds an extra debug panel
+- [Thread Access Info](EXTERNAL_URL_REMOVED) - adds an extra debug panel
   showing possible thread access violation (according to Intellij Platform SDK guidelines)
-- [File Expander](https://plugins.jetbrains.com/plugin/11940-file-expander) - allows you to easily preview archives as
+- [File Expander](EXTERNAL_URL_REMOVED) - allows you to easily preview archives as
   directories (like `build/distributions/continue-*.zip`)
 
 ### Node.js Requirements
 
 This project requires Node.js version 20.19.0 (LTS) or higher. You have two options for installation:
 
-1. Download and install directly from [nodejs.org](https://nodejs.org/en/download).
+1. Download and install directly from [nodejs.org](EXTERNAL_URL_REMOVED).
 2. If you're using NVM (Node Version Manager), set the correct Node.js version for this project by running `nvm use` in
    the project root.
 
@@ -108,21 +108,21 @@ You can selectively increase the log granularity (e.g., debug-level logs) as fol
 - Navigate to `Help | Diagnostic Tools | Debug Log Settings...`
 - Add a line in the format: `com.intellij.diagnostic:debug`
 
-You can find more information about this feature in [official docs](https://youtrack.jetbrains.com/articles/SUPPORT-A-43/How-to-enable-debug-logging-in-IntelliJ-IDEA).
+You can find more information about this feature in [official docs](EXTERNAL_URL_REMOVED).
 
 ### Developing `build.plugin.kts`
 
 If in doubt, check out the
-official [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template).
+official [IntelliJ Platform Plugin Template](EXTERNAL_URL_REMOVED).
 These templates are the most up-to-date examples of how to correctly customize the plugin build scripts.
 
 Also, check out
-the [useful recipes](https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-recipes.html)
+the [useful recipes](EXTERNAL_URL_REMOVED)
 for common problems.
 
 ### Adding new extensions in `plugin.xml`
 
-There's a tool called [JetBrains Platform Explorer](https://plugins.jetbrains.com/intellij-platform-explorer) that
+There's a tool called [JetBrains Platform Explorer](EXTERNAL_URL_REMOVED) that
 aggregates plugin metadata and allows you to filter by specific
 extension points. If you're having trouble implementing a feature that's not officially documented,
 you can learn from other open source plugins.
@@ -186,7 +186,7 @@ Test commands:
 
 ### About e2e tests
 
-The e2e tests are written using [intellij-ide-starter](https://github.com/JetBrains/intellij-ide-starter).
+The e2e tests are written using [intellij-ide-starter](EXTERNAL_URL_REMOVED).
 The first run of the e2e tests may take a while because the required IDE needs
 to be downloaded. Note that these tests
 fully take control of your mouse while executing.
@@ -203,5 +203,5 @@ custom element, you can define your own XPath selector.
 
 To do this, run an e2e test and visit [localhost:63343/api/remote-driver/](http://localhost:63343/api/remote-driver/) to
 view an HTML representation of the IDE's Swing component tree.
-See [Integration Tests](https://plugins.jetbrains.com/docs/intellij/integration-tests-ui.html#searching-components) for
+See [Integration Tests](EXTERNAL_URL_REMOVED) for
 more details about this workflow.

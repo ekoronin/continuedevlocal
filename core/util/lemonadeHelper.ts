@@ -36,7 +36,7 @@ export async function startLocalLemonade(ide: IDE): Promise<any> {
       // On Linux, direct users to start Lemonade manually
       return ide.showToast(
         "info",
-        "Please start Lemonade manually. Visit https://lemonade-server.ai for instructions.",
+        "Please start Lemonade manually. Visit EXTERNAL_URL_REMOVED for instructions.",
       );
 
     case "win32": // Windows

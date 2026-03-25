@@ -26,7 +26,7 @@ export class WatsonXApi implements BaseLlmApi {
   deploymentId?: string;
 
   constructor(protected config: WatsonXConfig) {
-    this.apiBase = config.apiBase ?? "https://us-south.ml.cloud.ibm.com";
+    this.apiBase = config.apiBase ?? "EXTERNAL_URL_REMOVED";
     if (!this.apiBase.endsWith("/")) {
       this.apiBase += "/";
     }
@@ -39,16 +39,13 @@ export class WatsonXApi implements BaseLlmApi {
     if (this.apiBase?.includes("cloud.ibm.com")) {
       // watsonx SaaS
       const wxToken = (await (
-        await customFetch(this.config.requestOptions)(
-          `https://iam.cloud.ibm.com/identity/token?apikey=${this.config.apiKey}&grant_type=urn:ibm:params:oauth:grant-type:apikey`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
-              Accept: "application/json",
-            },
+        await customFetch(this.config.requestOptions)(`EXTERNAL_URL_REMOVED`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
           },
-        )
+        })
       ).json()) as any;
       return {
         token: wxToken["access_token"],
@@ -59,7 +56,7 @@ export class WatsonXApi implements BaseLlmApi {
       // if (this.config.env.bearerTokenRequired) {
       // In certain WatsonX environments, ZenApiKey authentication is disabled,
       // and it's necessary to call this endpoint with username+api_key to get a bearer token.
-      // See the docs: https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=keys-generating-bearer-token
+      // See the docs: EXTERNAL_URL_REMOVED
       // Ask @sestinj why the rest is commented out.
       const base64Decoded = Buffer.from(
         this.config.apiKey ?? "",

@@ -274,7 +274,7 @@ export class PreTrainedTokenizer extends PreTrainedTokenizer_base {
    * determine the format and control tokens to use when converting. When chat_template is None, it will fall back
    * to the default_chat_template specified at the class level.
    *
-   * See [here](https://huggingface.co/docs/transformers/chat_templating) for more information.
+   * See [here](EXTERNAL_URL_REMOVED) for more information.
    *
    * **Example:** Applying a chat template to a conversation.
    *
@@ -412,10 +412,10 @@ export class EsmTokenizer extends PreTrainedTokenizer {}
  * between any pair of 200+ languages — including low-resource languages like Asturian,
  * Luganda, Urdu and more. It aims to help people communicate with anyone, anywhere,
  * regardless of their language preferences. For more information, check out their
- * [paper](https://arxiv.org/abs/2207.04672).
+ * [paper](EXTERNAL_URL_REMOVED).
  *
  * For a list of supported languages (along with their language codes),
- * @see {@link https://github.com/facebookresearch/flores/blob/main/flores200/README.md#languages-in-flores-200}
+ * @see {@link EXTERNAL_URL_REMOVED
  */
 export class NllbTokenizer extends PreTrainedTokenizer {
   constructor(tokenizerJSON: any, tokenizerConfig: any);
@@ -439,11 +439,11 @@ export class NllbTokenizer extends PreTrainedTokenizer {
  * The M2M100Tokenizer class is used to tokenize text for M2M100 ("Many-to-Many") models.
  *
  * M2M100 is a multilingual encoder-decoder (seq-to-seq) model trained for Many-to-Many
- * multilingual translation. It was introduced in this [paper](https://arxiv.org/abs/2010.11125)
- * and first released in [this](https://github.com/pytorch/fairseq/tree/master/examples/m2m_100) repository.
+ * multilingual translation. It was introduced in this [paper](EXTERNAL_URL_REMOVED)
+ * and first released in [this](EXTERNAL_URL_REMOVED) repository.
  *
  * For a list of supported languages (along with their language codes),
- * @see {@link https://huggingface.co/facebook/m2m100_418M#languages-covered}
+ * @see {@link EXTERNAL_URL_REMOVED
  */
 export class M2M100Tokenizer extends PreTrainedTokenizer {
   constructor(tokenizerJSON: any, tokenizerConfig: any);
@@ -587,7 +587,7 @@ export class CodeGenTokenizer extends PreTrainedTokenizer {}
 export class CLIPTokenizer extends PreTrainedTokenizer {}
 export class SiglipTokenizer extends PreTrainedTokenizer {}
 /**
- * @todo This model is not yet supported by Hugging Face's "fast" tokenizers library (https://github.com/huggingface/tokenizers).
+ * @todo This model is not yet supported by Hugging Face's "fast" tokenizers library (EXTERNAL_URL_REMOVED).
  * Therefore, this implementation (which is based on fast tokenizers) may produce slightly inaccurate results.
  */
 export class MarianTokenizer extends PreTrainedTokenizer {
@@ -596,7 +596,7 @@ export class MarianTokenizer extends PreTrainedTokenizer {
   /**
    * Encodes a single text. Overriding this method is necessary since the language codes
    * must be removed before encoding with sentencepiece model.
-   * @see https://github.com/huggingface/transformers/blob/12d51db243a00726a548a43cc333390ebae731e3/src/transformers/models/marian/tokenization_marian.py#L204-L213
+   * @see EXTERNAL_URL_REMOVED
    *
    * @param {string|null} text The text to encode.
    * @returns {Array} The encoded tokens.

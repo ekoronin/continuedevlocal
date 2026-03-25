@@ -34,7 +34,7 @@ import {
 
 export class OpenAIApi implements BaseLlmApi {
   openai: OpenAI;
-  apiBase: string = "https://api.openai.com/v1/";
+  apiBase: string = "EXTERNAL_URL_REMOVED";
 
   constructor(protected config: z.infer<typeof OpenAIConfigSchema>) {
     this.apiBase = config.apiBase ?? this.apiBase;
@@ -55,7 +55,7 @@ export class OpenAIApi implements BaseLlmApi {
     }
 
     // o-series models - only apply for official OpenAI API
-    const isOfficialOpenAIAPI = this.apiBase === "https://api.openai.com/v1/";
+    const isOfficialOpenAIAPI = this.apiBase === "EXTERNAL_URL_REMOVED";
     if (isOfficialOpenAIAPI) {
       if (body.model.startsWith("o") || body.model.includes("gpt-5")) {
         // a) use max_completion_tokens instead of max_tokens
@@ -78,7 +78,7 @@ export class OpenAIApi implements BaseLlmApi {
   }
 
   protected shouldUseResponsesEndpoint(model: string): boolean {
-    const isOfficialOpenAIAPI = this.apiBase === "https://api.openai.com/v1/";
+    const isOfficialOpenAIAPI = this.apiBase === "EXTERNAL_URL_REMOVED";
     return isOfficialOpenAIAPI && isResponsesModel(model);
   }
 

@@ -4,5 +4,5 @@ schema: v1
 
 docs:
   - name: Python
-    startUrl: https://docs.python.org/release/${{ inputs.version }}
-    rootUrl: https://docs.python.org/release/${{ inputs.version }}
+    startUrl: EXTERNAL_URL_REMOVED inputs.version }}
+    rootUrl: EXTERNAL_URL_REMOVED inputs.version }}

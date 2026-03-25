@@ -114,7 +114,7 @@ function createPattern(pattern, invert = true) {
     // i.e., valid in Python (where the patterns are exported from) but invalid in JavaScript (where the patterns are parsed).
     // This isn't an issue when creating the regex w/o the 'u' flag, but it is when the 'u' flag is used.
     // For this reason, it is necessary to remove these backslashes before creating the regex.
-    // See https://stackoverflow.com/a/63007777/13989043 for more information
+    // See EXTERNAL_URL_REMOVED for more information
     const regex = pattern.Regex.replace(/\\([#&~])/g, "$1"); // TODO: add more characters to this list if necessary
     return new RegExp(regex, "gu");
   } else if (pattern.String !== undefined) {
@@ -510,7 +510,7 @@ class Unigram extends TokenizerModel {
     this.trie.extend(this.vocab);
 
     // NOTE: `fuse_unk` is hardcoded to true for Unigram models
-    // See: https://github.com/huggingface/tokenizers/blob/b58227c7f1ccf8b73ee2268354336da56d91e492/tokenizers/src/models/unigram/model.rs#L119
+    // See: EXTERNAL_URL_REMOVED
     this.fuse_unk = true;
   }
 
@@ -675,7 +675,7 @@ class BPE extends TokenizerModel {
 
   /**
    * Apply Byte-Pair-Encoding (BPE) to a given token. Efficient heap-based priority
-   * queue implementation adapted from https://github.com/belladoreai/llama-tokenizer-js.
+   * queue implementation adapted from EXTERNAL_URL_REMOVED
    * @param {string} token The token to encode.
    * @returns {string[]} The BPE encoded tokens.
    */
@@ -1167,7 +1167,7 @@ class BertNormalizer extends Normalizer {
    * Checks whether the given Unicode codepoint represents a CJK (Chinese, Japanese, or Korean) character.
    *
    * A "chinese character" is defined as anything in the CJK Unicode block:
-   * https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block)
+   * EXTERNAL_URL_REMOVED)
    *
    * Note that the CJK Unicode block is NOT all Japanese and Korean characters, despite its name.
    * The modern Korean Hangul alphabet is a different block, as is Japanese Hiragana and Katakana.
@@ -1365,7 +1365,7 @@ class BertPreTokenizer extends PreTokenizer {
   constructor(config) {
     super();
     // Construct a pattern which matches the rust implementation:
-    // https://github.com/huggingface/tokenizers/blob/b4fcc9ce6e4ad5806e82826f816acfdfdc4fcc67/tokenizers/src/pre_tokenizers/bert.rs#L11
+    // EXTERNAL_URL_REMOVED
     // Equivalent to removing whitespace and splitting on punctuation (both \p{P} and other ascii characters)
     this.pattern = new RegExp(
       `[^\\s${PUNCTUATION_REGEX}]+|[${PUNCTUATION_REGEX}]`,
@@ -1654,7 +1654,7 @@ class BertProcessing extends PostProcessor {
     let token_type_ids = new Array(tokens.length).fill(0);
     if (tokens_pair !== null) {
       // NOTE: It is intended to add 2 EOS tokens after the first set of tokens
-      // https://github.com/huggingface/tokenizers/issues/983
+      // EXTERNAL_URL_REMOVED
       const middle =
         add_special_tokens && this instanceof RobertaProcessing
           ? [this.sep]
@@ -2022,7 +2022,7 @@ class ByteLevelDecoder extends Decoder {
 
     // To avoid mixing byte-level and unicode for byte-level BPT
     // we need to build string separately for added tokens and byte-level tokens
-    // cf. https://github.com/huggingface/transformers/issues/1133
+    // cf. EXTERNAL_URL_REMOVED
     const sub_texts = [];
     let current_sub_text = [];
     for (const token of tokens) {
@@ -2053,7 +2053,7 @@ class ByteLevelDecoder extends Decoder {
 
 /**
  * The CTC (Connectionist Temporal Classification) decoder.
- * See https://github.com/huggingface/tokenizers/blob/bb38f390a61883fc2f29d659af696f428d1cda6b/tokenizers/src/decoders/ctc.rs
+ * See EXTERNAL_URL_REMOVED
  */
 class CTCDecoder extends Decoder {
   constructor(config) {
@@ -2257,7 +2257,7 @@ class Precompiled extends Normalizer {
    * @returns {string} The normalized text.
    */
   normalize(text) {
-    // As stated in the sentencepiece normalization docs (https://github.com/google/sentencepiece/blob/master/doc/normalization.md#use-pre-defined-normalization-rule),
+    // As stated in the sentencepiece normalization docs (EXTERNAL_URL_REMOVED),
     // there are 5 pre-defined normalization rules:
     //  1. nmt_nfkc: NFKC normalization with some additional normalization around spaces. (default)
     //  2. nfkc: original NFKC normalization.
@@ -2266,7 +2266,7 @@ class Precompiled extends Normalizer {
     //  5. identity: no normalization
     //
     // For now, we only implement the default (nmt_nfkc).
-    // See https://raw.githubusercontent.com/google/sentencepiece/master/data/nmt_nfkc.tsv for the full list of rules.
+    // See EXTERNAL_URL_REMOVED for the full list of rules.
     // TODO: detect when a different `this.charsmap` is used.
 
     text = text.replace(
@@ -2421,7 +2421,7 @@ function padHelper(item, length, value_fn, side) {
  */
 function truncateHelper(item, length) {
   // Setting .length to a lower value truncates the array in-place:
-  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length
+  // EXTERNAL_URL_REMOVED
   for (const key of Object.keys(item)) {
     item[key].length = length;
   }
@@ -2485,7 +2485,7 @@ export class PreTrainedTokenizer extends Callable {
 
       // Another slight hack to add `end_of_word_suffix` (if present) to the decoder
       // This is needed for cases where BPE model and ByteLevel decoder are used
-      // For more information, see https://github.com/xenova/transformers.js/issues/74
+      // For more information, see EXTERNAL_URL_REMOVED
       // TODO: save this to the decoder when exporting?
       this.decoder.end_of_word_suffix = this.model.end_of_word_suffix;
     }
@@ -2925,7 +2925,7 @@ export class PreTrainedTokenizer extends Callable {
     }
 
     // If `this.decoder` is null, we just join tokens with a space:
-    // https://github.com/huggingface/tokenizers/blob/8edec536a737cb04494b454805be16c020abb14f/tokenizers/src/tokenizer/mod.rs#L835
+    // EXTERNAL_URL_REMOVED
     /** @type {string} */
     let decoded = this.decoder ? this.decoder(tokens) : tokens.join(" ");
 
@@ -2951,7 +2951,7 @@ export class PreTrainedTokenizer extends Callable {
         "No chat template is defined for this tokenizer - using a default chat template " +
           "that implements the ChatML format. If the default is not appropriate for " +
           "your model, please set `tokenizer.chat_template` to an appropriate template. " +
-          "See https://huggingface.co/docs/transformers/main/chat_templating for more information.",
+          "See EXTERNAL_URL_REMOVED for more information.",
       );
       this._warned_about_chat_template = true; // TODO move to logger.warning_once()
     }
@@ -2971,7 +2971,7 @@ export class PreTrainedTokenizer extends Callable {
    * determine the format and control tokens to use when converting. When chat_template is None, it will fall back
    * to the default_chat_template specified at the class level.
    *
-   * See [here](https://huggingface.co/docs/transformers/chat_templating) for more information.
+   * See [here](EXTERNAL_URL_REMOVED) for more information.
    *
    * **Example:** Applying a chat template to a conversation.
    *
@@ -3151,7 +3151,7 @@ export class BloomTokenizer extends GPT2Tokenizer {
 
   constructor(tokenizerJSON, tokenizerConfig) {
     // Override the default (invalid) regex of the pretokenizer.
-    // For more information, see https://github.com/xenova/transformers.js/issues/94
+    // For more information, see EXTERNAL_URL_REMOVED
     const splitChars = ".,!?\u2026\u3002\uff0c\u3001\u0964\u06d4\u060c";
     const patternObject =
       tokenizerJSON.pre_tokenizer?.pretokenizers[0]?.pattern;
@@ -3184,7 +3184,7 @@ export class LlamaTokenizer extends PreTrainedTokenizer {
 
     this.legacy = tokenizerConfig.legacy ?? true;
     if (!this.legacy) {
-      // See https://github.com/huggingface/transformers/pull/24565 for more information
+      // See EXTERNAL_URL_REMOVED for more information
       this.normalizer = null;
       this.pre_tokenizer = new MetaspacePreTokenizer({
         replacement: SPIECE_UNDERLINE,
@@ -3196,7 +3196,7 @@ export class LlamaTokenizer extends PreTrainedTokenizer {
 
   /**
    * Helper function to handle legacy encoding of SPM tokenizers.
-   * Adapted from https://github.com/huggingface/transformers/blob/e6dcf8abd6f65bb4b6dfc1831b20d9ba49ce00e2/src/transformers/models/t5/tokenization_t5.py#L374-L387
+   * Adapted from EXTERNAL_URL_REMOVED
    * @param {string} text The text to encode.
    * @returns {string[]} The encoded tokens.
    */
@@ -3325,10 +3325,10 @@ function _build_translation_inputs(
  * between any pair of 200+ languages — including low-resource languages like Asturian,
  * Luganda, Urdu and more. It aims to help people communicate with anyone, anywhere,
  * regardless of their language preferences. For more information, check out their
- * [paper](https://arxiv.org/abs/2207.04672).
+ * [paper](EXTERNAL_URL_REMOVED).
  *
  * For a list of supported languages (along with their language codes),
- * @see {@link https://github.com/facebookresearch/flores/blob/main/flores200/README.md#languages-in-flores-200}
+ * @see {@link EXTERNAL_URL_REMOVED
  */
 export class NllbTokenizer extends PreTrainedTokenizer {
   constructor(tokenizerJSON, tokenizerConfig) {
@@ -3362,11 +3362,11 @@ export class NllbTokenizer extends PreTrainedTokenizer {
  * The M2M100Tokenizer class is used to tokenize text for M2M100 ("Many-to-Many") models.
  *
  * M2M100 is a multilingual encoder-decoder (seq-to-seq) model trained for Many-to-Many
- * multilingual translation. It was introduced in this [paper](https://arxiv.org/abs/2010.11125)
- * and first released in [this](https://github.com/pytorch/fairseq/tree/master/examples/m2m_100) repository.
+ * multilingual translation. It was introduced in this [paper](EXTERNAL_URL_REMOVED)
+ * and first released in [this](EXTERNAL_URL_REMOVED) repository.
  *
  * For a list of supported languages (along with their language codes),
- * @see {@link https://huggingface.co/facebook/m2m100_418M#languages-covered}
+ * @see {@link EXTERNAL_URL_REMOVED
  */
 export class M2M100Tokenizer extends PreTrainedTokenizer {
   constructor(tokenizerJSON, tokenizerConfig) {
@@ -4263,7 +4263,7 @@ export class WhisperTokenizer extends PreTrainedTokenizer {
       );
       if (language_token_id === undefined) {
         throw new Error(
-          `Unable to find language "${language_code}" in model vocabulary. Please report this issue at https://github.com/xenova/transformers.js/issues/new/choose.`,
+          `Unable to find language "${language_code}" in model vocabulary. Please report this issue to your internal maintainer.`,
         );
       }
 
@@ -4284,7 +4284,7 @@ export class WhisperTokenizer extends PreTrainedTokenizer {
       const task_token_id = this.model.tokens_to_ids.get(`<|${task}|>`);
       if (task_token_id === undefined) {
         throw new Error(
-          `Unable to find task "${task}" in model vocabulary. Please report this issue at https://github.com/xenova/transformers.js/issues/new/choose.`,
+          `Unable to find task "${task}" in model vocabulary. Please report this issue to your internal maintainer.`,
         );
       }
 
@@ -4298,7 +4298,7 @@ export class WhisperTokenizer extends PreTrainedTokenizer {
       const no_timestamps_id = this.model.tokens_to_ids.get(`<|notimestamps|>`);
       if (no_timestamps_id === undefined) {
         throw new Error(
-          'Unable to find "<|notimestamps|>" in model vocabulary. Please report this issue at https://github.com/xenova/transformers.js/issues/new/choose.',
+          'Unable to find "<|notimestamps|>" in model vocabulary. Please report this issue to your internal maintainer.',
         );
       }
 
@@ -4315,7 +4315,7 @@ export class CLIPTokenizer extends PreTrainedTokenizer {}
 export class SiglipTokenizer extends PreTrainedTokenizer {}
 
 /**
- * @todo This model is not yet supported by Hugging Face's "fast" tokenizers library (https://github.com/huggingface/tokenizers).
+ * @todo This model is not yet supported by Hugging Face's "fast" tokenizers library (EXTERNAL_URL_REMOVED).
  * Therefore, this implementation (which is based on fast tokenizers) may produce slightly inaccurate results.
  */
 export class MarianTokenizer extends PreTrainedTokenizer {
@@ -4341,7 +4341,7 @@ export class MarianTokenizer extends PreTrainedTokenizer {
   /**
    * Encodes a single text. Overriding this method is necessary since the language codes
    * must be removed before encoding with sentencepiece model.
-   * @see https://github.com/huggingface/transformers/blob/12d51db243a00726a548a43cc333390ebae731e3/src/transformers/models/marian/tokenization_marian.py#L204-L213
+   * @see EXTERNAL_URL_REMOVED
    *
    * @param {string|null} text The text to encode.
    * @returns {Array} The encoded tokens.

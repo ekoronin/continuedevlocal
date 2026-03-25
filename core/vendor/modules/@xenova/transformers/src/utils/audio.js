@@ -23,7 +23,7 @@ export async function read_audio(url, sampling_rate) {
     throw Error(
       "Unable to load audio from path/URL since `AudioContext` is not available in your environment. " +
         "Instead, audio data should be passed directly to the pipeline/processor. " +
-        "For more information and some example code, see https://huggingface.co/docs/transformers.js/guides/node-audio-processing.",
+        "For more information and some example code, see EXTERNAL_URL_REMOVED",
     );
   }
 
@@ -608,7 +608,7 @@ export function spectrogram(
   }
 
   // TODO what should happen if power is None?
-  // https://github.com/huggingface/transformers/issues/27772
+  // EXTERNAL_URL_REMOVED
   if (power !== null && power !== 2) {
     // slight optimization to not sqrt
     const pow = 2 / power; // we use 2 since we already squared

@@ -69,7 +69,7 @@ export class ChromiumCrawler {
   /**
    * We need to handle redirects manually, otherwise there are race conditions.
    *
-   * https://github.com/puppeteer/puppeteer/issues/3323#issuecomment-2332333573
+   * EXTERNAL_URL_REMOVED
    */
   private async gotoPageAndHandleRedirects(page: Page, url: string) {
     const MAX_PAGE_WAIT_MS = 5000;

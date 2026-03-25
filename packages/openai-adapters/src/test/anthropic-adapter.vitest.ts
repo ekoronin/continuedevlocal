@@ -30,7 +30,7 @@ describe("Anthropic Adapter Tests", () => {
       config: {
         provider: "anthropic",
         apiKey: "test-api-key",
-        apiBase: "https://api.anthropic.com/v1/",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionNonStream",
       params: [
@@ -41,7 +41,7 @@ describe("Anthropic Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.anthropic.com/v1/messages",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -94,7 +94,7 @@ describe("Anthropic Adapter Tests", () => {
       config: {
         provider: "anthropic",
         apiKey: "test-api-key",
-        apiBase: "https://api.anthropic.com/v1/",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionStream",
       params: [
@@ -106,7 +106,7 @@ describe("Anthropic Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.anthropic.com/v1/messages",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -157,7 +157,7 @@ describe("Anthropic Adapter Tests", () => {
       config: {
         provider: "anthropic",
         apiKey: "test-api-key",
-        apiBase: "https://api.anthropic.com/v1/",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionStream",
       params: [
@@ -172,7 +172,7 @@ describe("Anthropic Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.anthropic.com/v1/messages",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

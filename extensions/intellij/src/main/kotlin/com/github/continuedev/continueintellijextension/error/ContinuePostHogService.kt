@@ -9,7 +9,7 @@ import com.posthog.java.PostHog
 @Service
 class ContinuePostHogService(
     private val telemetryStatus: ContinueTelemetryStatus = service<ContinueTelemetryStatusService>(),
-    private val posthog: PostHog = PostHog.Builder(POSTHOG_API_KEY).host("https://app.posthog.com").build()
+    private val posthog: PostHog = PostHog.Builder(POSTHOG_API_KEY).host("EXTERNAL_URL_REMOVED").build()
 ) {
     private val log = Logger.getInstance(ContinuePostHogService::class.java)
     private val distinctId: String = getMachineUniqueID()

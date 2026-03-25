@@ -22,7 +22,7 @@ models:
       contextLength: 500000
       defaultCompletionOptions:
         topP: 1.0
-      apiBase: https://example.com
+      apiBase: EXTERNAL_URL_REMOVED
 
   - uses: test-org/claude35sonnet
     with:

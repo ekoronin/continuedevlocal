@@ -368,12 +368,12 @@ Set the required secret values in your approved local environment before startin
               errorMessage += `Error: command "${command}" not found. To use this MCP server, install the ${command} CLI.`;
               if (["uv", "uvx"].includes(command)) {
                 this.infos.push(
-                  'Please install uv by following the installation guide: <a href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a>',
+                  'Please install uv by following the installation guide: <a href="EXTERNAL_URL_REMOVED">EXTERNAL_URL_REMOVED</a>',
                 );
               }
               if (["node", "npx"].includes(command)) {
                 this.infos.push(
-                  'Please install npx by following the installation guide: <a href="https://docs.npmjs.com/downloading-and-installing-node-js-and-npm">https://docs.npmjs.com/downloading-and-installing-node-js-and-npm</a>',
+                  'Please install npx by following the installation guide: <a href="EXTERNAL_URL_REMOVED">EXTERNAL_URL_REMOVED</a>',
                 );
               }
             } else {

@@ -923,7 +923,7 @@ export function toResponsesInput(messages: ChatMessage[]): ResponseInput {
         // Get array of fc_ IDs for parallel tool calls, fallback to single respId
         // NOTE: responsesOutputItemIds is accumulated in sessionSlice.ts during streaming.
         // We rely on OpenAI streaming events arriving in order, so respIds[i] corresponds
-        // to toolCalls[i] by position. See: https://platform.openai.com/docs/guides/function-calling
+        // to toolCalls[i] by position. See: EXTERNAL_URL_REMOVED
         const respIds =
           (msg.metadata?.responsesOutputItemIds as string[] | undefined) ||
           (respId ? [respId] : []);

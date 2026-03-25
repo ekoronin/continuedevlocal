@@ -5,7 +5,7 @@ import OpenAI from "./OpenAI.js";
 class Mimo extends OpenAI {
   static providerName = "mimo";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.xiaomimimo.com/v1/",
+    apiBase: "EXTERNAL_URL_REMOVED",
     model: "mimo-v2-flash",
   };
 }

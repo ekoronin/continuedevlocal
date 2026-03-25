@@ -790,7 +790,7 @@ export class SummarizationPipeline
  *
  * **Example:** Multilingual translation w/ `Xenova/nllb-200-distilled-600M`.
  *
- * See [here](https://github.com/facebookresearch/flores/blob/main/flores200/README.md#languages-in-flores-200)
+ * See [here](EXTERNAL_URL_REMOVED)
  * for the full list of languages and their corresponding codes.
  *
  * ```javascript
@@ -804,7 +804,7 @@ export class SummarizationPipeline
  *
  * **Example:** Multilingual translation w/ `Xenova/m2m100_418M`.
  *
- * See [here](https://huggingface.co/facebook/m2m100_418M#languages-covered)
+ * See [here](EXTERNAL_URL_REMOVED)
  * for the full list of languages and their corresponding codes.
  *
  * ```javascript
@@ -818,7 +818,7 @@ export class SummarizationPipeline
  *
  * **Example:** Multilingual translation w/ `Xenova/mbart-large-50-many-to-many-mmt`.
  *
- * See [here](https://huggingface.co/facebook/mbart-large-50-many-to-many-mmt#languages-covered)
+ * See [here](EXTERNAL_URL_REMOVED)
  * for the full list of languages and their corresponding codes.
  *
  * ```javascript
@@ -1250,7 +1250,7 @@ export class FeatureExtractionPipeline
  * @callback AudioClassificationPipelineCallback Classify the sequence(s) given as inputs.
  * @param {AudioPipelineInputs} audio The input audio file(s) to be classified. The input is either:
  * - `string` or `URL` that is the filename/URL of the audio file, the file will be read at the processor's sampling rate
- * to get the waveform using the [`AudioContext`](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext) API.
+ * to get the waveform using the [`AudioContext`](EXTERNAL_URL_REMOVED) API.
  * If `AudioContext` is not available, you should pass the raw waveform in as a Float32Array of shape `(n, )`.
  * - `Float32Array` or `Float64Array` of shape `(n, )`, representing the raw audio at the correct sampling rate (no further check will be done).
  * @param {AudioClassificationPipelineOptions} [options] The options to use for audio classification.
@@ -1266,7 +1266,7 @@ export class FeatureExtractionPipeline
  * **Example:** Perform audio classification with `Xenova/wav2vec2-large-xlsr-53-gender-recognition-librispeech`.
  * ```javascript
  * const classifier = await pipeline('audio-classification', 'Xenova/wav2vec2-large-xlsr-53-gender-recognition-librispeech');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await classifier(url);
  * // [
  * //   { label: 'male', score: 0.9981542229652405 },
@@ -1277,7 +1277,7 @@ export class FeatureExtractionPipeline
  * **Example:** Perform audio classification with `Xenova/ast-finetuned-audioset-10-10-0.4593` and return top 4 results.
  * ```javascript
  * const classifier = await pipeline('audio-classification', 'Xenova/ast-finetuned-audioset-10-10-0.4593');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/cat_meow.wav';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await classifier(url, { topk: 4 });
  * // [
  * //   { label: 'Meow', score: 0.5617874264717102 },
@@ -1347,7 +1347,7 @@ export class AudioClassificationPipeline
  * @callback ZeroShotAudioClassificationPipelineCallback Classify the sequence(s) given as inputs.
  * @param {AudioPipelineInputs} audio The input audio file(s) to be classified. The input is either:
  * - `string` or `URL` that is the filename/URL of the audio file, the file will be read at the processor's sampling rate
- * to get the waveform using the [`AudioContext`](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext) API.
+ * to get the waveform using the [`AudioContext`](EXTERNAL_URL_REMOVED) API.
  * If `AudioContext` is not available, you should pass the raw waveform in as a Float32Array of shape `(n, )`.
  * - `Float32Array` or `Float64Array` of shape `(n, )`, representing the raw audio at the correct sampling rate (no further check will be done).
  * @param {string[]} candidate_labels The candidate labels for this audio.
@@ -1364,7 +1364,7 @@ export class AudioClassificationPipeline
  * **Example**: Perform zero-shot audio classification with `Xenova/clap-htsat-unfused`.
  * ```javascript
  * const classifier = await pipeline('zero-shot-audio-classification', 'Xenova/clap-htsat-unfused');
- * const audio = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/dog_barking.wav';
+ * const audio = 'EXTERNAL_URL_REMOVED
  * const candidate_labels = ['dog', 'vaccum cleaner'];
  * const scores = await classifier(audio, candidate_labels);
  * // [
@@ -1466,7 +1466,7 @@ export class ZeroShotAudioClassificationPipeline
  * @callback AutomaticSpeechRecognitionPipelineCallback Transcribe the audio sequence(s) given as inputs to text.
  * @param {AudioPipelineInputs} audio The input audio file(s) to be transcribed. The input is either:
  * - `string` or `URL` that is the filename/URL of the audio file, the file will be read at the processor's sampling rate
- * to get the waveform using the [`AudioContext`](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext) API.
+ * to get the waveform using the [`AudioContext`](EXTERNAL_URL_REMOVED) API.
  * If `AudioContext` is not available, you should pass the raw waveform in as a Float32Array of shape `(n, )`.
  * - `Float32Array` or `Float64Array` of shape `(n, )`, representing the raw audio at the correct sampling rate (no further check will be done).
  * @param {AutomaticSpeechRecognitionConfig} [options] Additional keyword arguments to pass along to the generate method of the model.
@@ -1481,7 +1481,7 @@ export class ZeroShotAudioClassificationPipeline
  * **Example:** Transcribe English.
  * ```javascript
  * const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await transcriber(url);
  * // { text: " And so my fellow Americans ask not what your country can do for you, ask what you can do for your country." }
  * ```
@@ -1489,7 +1489,7 @@ export class ZeroShotAudioClassificationPipeline
  * **Example:** Transcribe English w/ timestamps.
  * ```javascript
  * const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await transcriber(url, { return_timestamps: true });
  * // {
  * //   text: " And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
@@ -1503,7 +1503,7 @@ export class ZeroShotAudioClassificationPipeline
  * **Example:** Transcribe English w/ word-level timestamps.
  * ```javascript
  * const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await transcriber(url, { return_timestamps: 'word' });
  * // {
  * //   "text": " And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
@@ -1522,7 +1522,7 @@ export class ZeroShotAudioClassificationPipeline
  * **Example:** Transcribe French.
  * ```javascript
  * const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-small');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/french-audio.mp3';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await transcriber(url, { language: 'french', task: 'transcribe' });
  * // { text: " J'adore, j'aime, je n'aime pas, je déteste." }
  * ```
@@ -1530,7 +1530,7 @@ export class ZeroShotAudioClassificationPipeline
  * **Example:** Translate French to English.
  * ```javascript
  * const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-small');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/french-audio.mp3';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await transcriber(url, { language: 'french', task: 'translate' });
  * // { text: " I love, I like, I don't like, I hate." }
  * ```
@@ -1538,7 +1538,7 @@ export class ZeroShotAudioClassificationPipeline
  * **Example:** Transcribe/translate audio longer than 30 seconds.
  * ```javascript
  * const transcriber = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/ted_60.wav';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await transcriber(url, { chunk_length_s: 30, stride_length_s: 5 });
  * // { text: " So in college, I was a government major, which means [...] So I'd start off light and I'd bump it up" }
  * ```
@@ -1764,7 +1764,7 @@ export class AutomaticSpeechRecognitionPipeline
  * **Example:** Generate a caption for an image w/ `Xenova/vit-gpt2-image-captioning`.
  * ```javascript
  * const captioner = await pipeline('image-to-text', 'Xenova/vit-gpt2-image-captioning');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/cats.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await captioner(url);
  * // [{ generated_text: 'a cat laying on a couch with another cat' }]
  * ```
@@ -1772,7 +1772,7 @@ export class AutomaticSpeechRecognitionPipeline
  * **Example:** Optical Character Recognition (OCR) w/ `Xenova/trocr-small-handwritten`.
  * ```javascript
  * const captioner = await pipeline('image-to-text', 'Xenova/trocr-small-handwritten');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/handwriting.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await captioner(url);
  * // [{ generated_text: 'Mr. Brown commented icily.' }]
  * ```
@@ -1837,7 +1837,7 @@ export class ImageToTextPipeline
  * **Example:** Classify an image.
  * ```javascript
  * const classifier = await pipeline('image-classification', 'Xenova/vit-base-patch16-224');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await classifier(url);
  * // [
  * //   { label: 'tiger, Panthera tigris', score: 0.632695734500885 },
@@ -1847,7 +1847,7 @@ export class ImageToTextPipeline
  * **Example:** Classify an image and return top `n` classes.
  * ```javascript
  * const classifier = await pipeline('image-classification', 'Xenova/vit-base-patch16-224');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await classifier(url, { topk: 3 });
  * // [
  * //   { label: 'tiger, Panthera tigris', score: 0.632695734500885 },
@@ -1859,7 +1859,7 @@ export class ImageToTextPipeline
  * **Example:** Classify an image and return all classes.
  * ```javascript
  * const classifier = await pipeline('image-classification', 'Xenova/vit-base-patch16-224');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await classifier(url, { topk: 0 });
  * // [
  * //   { label: 'tiger, Panthera tigris', score: 0.632695734500885 },
@@ -1943,7 +1943,7 @@ export class ImageClassificationPipeline
  * **Example:** Perform image segmentation with `Xenova/detr-resnet-50-panoptic`.
  * ```javascript
  * const segmenter = await pipeline('image-segmentation', 'Xenova/detr-resnet-50-panoptic');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/cats.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await segmenter(url);
  * // [
  * //   { label: 'remote', score: 0.9984649419784546, mask: RawImage { ... } },
@@ -2100,7 +2100,7 @@ export class ImageSegmentationPipeline
  * **Example:** Zero shot image classification w/ `Xenova/clip-vit-base-patch32`.
  * ```javascript
  * const classifier = await pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await classifier(url, ['tiger', 'horse', 'dog']);
  * // [
  * //   { score: 0.9993917942047119, label: 'tiger' },
@@ -2197,7 +2197,7 @@ export class ZeroShotImageClassificationPipeline
  * **Example:** Run object-detection with `Xenova/detr-resnet-50`.
  * ```javascript
  * const detector = await pipeline('object-detection', 'Xenova/detr-resnet-50');
- * const img = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/cats.jpg';
+ * const img = 'EXTERNAL_URL_REMOVED
  * const output = await detector(img, { threshold: 0.9 });
  * // [{
  * //   score: 0.9976370930671692,
@@ -2297,7 +2297,7 @@ export class ObjectDetectionPipeline
  * **Example:** Zero-shot object detection w/ `Xenova/owlvit-base-patch32`.
  * ```javascript
  * const detector = await pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/astronaut.png';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const candidate_labels = ['human face', 'rocket', 'helmet', 'american flag'];
  * const output = await detector(url, candidate_labels);
  * // [
@@ -2327,7 +2327,7 @@ export class ObjectDetectionPipeline
  * **Example:** Zero-shot object detection w/ `Xenova/owlvit-base-patch32` (returning top 4 matches and setting a threshold).
  * ```javascript
  * const detector = await pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/beach.png';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const candidate_labels = ['hat', 'book', 'sunglasses', 'camera'];
  * const output = await detector(url, candidate_labels, { topk: 4, threshold: 0.05 });
  * // [
@@ -2387,7 +2387,7 @@ export class ZeroShotObjectDetectionPipeline
 
     // Since non-maximum suppression is performed for exporting, we need to
     // process each image separately. For more information, see:
-    // https://github.com/huggingface/optimum/blob/e3b7efb1257c011db907ef40ab340e795cc5684c/optimum/exporters/onnx/model_configs.py#L1028-L1032
+    // EXTERNAL_URL_REMOVED
     const toReturn = [];
     for (let i = 0; i < preparedImages.length; ++i) {
       const image = preparedImages[i];
@@ -2444,7 +2444,7 @@ export class ZeroShotObjectDetectionPipeline
  * **Example:** Answer questions about a document with `Xenova/donut-base-finetuned-docvqa`.
  * ```javascript
  * const qa_pipeline = await pipeline('document-question-answering', 'Xenova/donut-base-finetuned-docvqa');
- * const image = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/invoice.png';
+ * const image = 'EXTERNAL_URL_REMOVED
  * const question = 'What is the invoice number?';
  * const output = await qa_pipeline(image, question);
  * // [{ answer: 'us-001' }]
@@ -2528,7 +2528,7 @@ export class DocumentQuestionAnsweringPipeline
  * **Example:** Generate audio from text with `Xenova/speecht5_tts`.
  * ```javascript
  * const synthesizer = await pipeline('text-to-speech', 'Xenova/speecht5_tts', { quantized: false });
- * const speaker_embeddings = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/speaker_embeddings.bin';
+ * const speaker_embeddings = 'EXTERNAL_URL_REMOVED
  * const out = await synthesizer('Hello, my dog is cute', { speaker_embeddings });
  * // {
  * //   audio: Float32Array(26112) [-0.00005657337896991521, 0.00020583874720614403, ...],
@@ -2546,7 +2546,7 @@ export class DocumentQuestionAnsweringPipeline
  * fs.writeFileSync('out.wav', wav.toBuffer());
  * ```
  *
- * **Example:** Multilingual speech generation with `Xenova/mms-tts-fra`. See [here](https://huggingface.co/models?pipeline_tag=text-to-speech&other=vits&sort=trending) for the full list of available languages (1107).
+ * **Example:** Multilingual speech generation with `Xenova/mms-tts-fra`. See [here](EXTERNAL_URL_REMOVED) for the full list of available languages (1107).
  * ```javascript
  * const synthesizer = await pipeline('text-to-speech', 'Xenova/mms-tts-fra');
  * const out = await synthesizer('Bonjour');
@@ -2670,7 +2670,7 @@ export class TextToAudioPipeline
  * **Example:** Super-resolution w/ `Xenova/swin2SR-classical-sr-x2-64`
  * ```javascript
  * const upscaler = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/butterfly.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const output = await upscaler(url);
  * // RawImage {
  * //   data: Uint8Array(786432) [ 41, 31, 24,  43, ... ],
@@ -2733,7 +2733,7 @@ export class ImageToImagePipeline
  * **Example:** Depth estimation w/ `Xenova/dpt-hybrid-midas`
  * ```javascript
  * const depth_estimator = await pipeline('depth-estimation', 'Xenova/dpt-hybrid-midas');
- * const url = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/cats.jpg';
+ * const url = 'EXTERNAL_URL_REMOVED
  * const out = await depth_estimator(url);
  * // {
  * //   predicted_depth: Tensor {
@@ -3053,7 +3053,7 @@ const SUPPORTED_TASKS = Object.freeze({
     type: "image",
   },
 
-  // This task serves as a useful interface for dealing with sentence-transformers (https://huggingface.co/sentence-transformers).
+  // This task serves as a useful interface for dealing with sentence-transformers (EXTERNAL_URL_REMOVED).
   "feature-extraction": {
     tokenizer: AutoTokenizer,
     pipeline: FeatureExtractionPipeline,

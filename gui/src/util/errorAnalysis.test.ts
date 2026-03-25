@@ -238,9 +238,7 @@ describe("errorAnalysis", () => {
 
         expect(result.modelTitle).toBe("GPT-4");
         expect(result.providerName).toBe("OpenAI");
-        expect(result.apiKeyUrl).toBe(
-          "https://platform.openai.com/account/api-keys",
-        );
+        expect(result.apiKeyUrl).toBe("EXTERNAL_URL_REMOVED");
       });
 
       it("should use selectedModel info when no matching provider is found", () => {
@@ -265,9 +263,7 @@ describe("errorAnalysis", () => {
 
         expect(result.modelTitle).toBe(undefined);
         expect(result.providerName).toBe("OpenAI");
-        expect(result.apiKeyUrl).toBe(
-          "https://platform.openai.com/account/api-keys",
-        );
+        expect(result.apiKeyUrl).toBe("EXTERNAL_URL_REMOVED");
       });
 
       it("should handle selectedModel with missing underlyingProviderName", () => {
@@ -303,9 +299,7 @@ describe("errorAnalysis", () => {
         const result = analyzeError(error, selectedModel);
 
         expect(result.providerName).toBe("Anthropic");
-        expect(result.apiKeyUrl).toBe(
-          "https://console.anthropic.com/account/keys",
-        );
+        expect(result.apiKeyUrl).toBe("EXTERNAL_URL_REMOVED");
       });
 
       it("should match Groq provider", () => {
@@ -317,7 +311,7 @@ describe("errorAnalysis", () => {
         const result = analyzeError(error, selectedModel);
 
         expect(result.providerName).toBe("Groq");
-        expect(result.apiKeyUrl).toBe("https://console.groq.com/keys");
+        expect(result.apiKeyUrl).toBe("EXTERNAL_URL_REMOVED");
       });
 
       it("should match provider with no apiKeyUrl", () => {
@@ -363,9 +357,7 @@ describe("errorAnalysis", () => {
         );
         expect(result.modelTitle).toBe("GPT-4");
         expect(result.providerName).toBe("OpenAI");
-        expect(result.apiKeyUrl).toBe(
-          "https://platform.openai.com/account/api-keys",
-        );
+        expect(result.apiKeyUrl).toBe("EXTERNAL_URL_REMOVED");
       });
 
       it("should handle error with complex nested JSON structure", () => {
@@ -491,9 +483,7 @@ describe("errorAnalysis", () => {
         const result = analyzeError(error, selectedModel);
 
         expect(result.statusCode).toBe(401);
-        expect(result.apiKeyUrl).toBe(
-          "https://platform.openai.com/account/api-keys",
-        );
+        expect(result.apiKeyUrl).toBe("EXTERNAL_URL_REMOVED");
       });
 
       it("should handle Anthropic rate limit error", () => {

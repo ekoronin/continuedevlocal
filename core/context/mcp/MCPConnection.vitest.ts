@@ -73,7 +73,7 @@ describe("MCPConnection", () => {
         name: "test-mcp",
         id: "test-id",
         type: "sse",
-        url: "http://test.com/events",
+        url: "EXTERNAL_URL_REMOVED",
       };
 
       const conn = new MCPConnection(options);
@@ -86,7 +86,7 @@ describe("MCPConnection", () => {
         name: "test-mcp",
         id: "test-id",
         type: "sse",
-        url: "http://test.com/events",
+        url: "EXTERNAL_URL_REMOVED",
         requestOptions: {
           headers: {
             Authorization: "Bearer token123",

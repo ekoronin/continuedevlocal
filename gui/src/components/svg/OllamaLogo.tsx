@@ -23,7 +23,7 @@ export default function OllamaLogo({
       height={height}
       viewBox="0 0 646 854"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns="EXTERNAL_URL_REMOVED"
       className={className}
     >
       <path

@@ -33,7 +33,7 @@ const TelemetryProviders = ({ children }: PropsWithChildren) => {
     if (allowAnonymousTelemetry) {
       // Initialize PostHog (existing logic)
       posthog.init("phc_JS6XFROuNbhJtVCEdTSYk6gl5ArRrTNMpCcguAXlSPs", {
-        api_host: "https://app.posthog.com",
+        api_host: "EXTERNAL_URL_REMOVED",
         disable_session_recording: true,
         autocapture: false,
         // We need to manually track pageviews since we're a SPA

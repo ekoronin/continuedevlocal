@@ -12,7 +12,7 @@ import OpenAI from "./OpenAI.js";
  * Docker Model Runner provides an OpenAI-compatible API endpoint, making it
  * easy to integrate with existing OpenAI-compatible code.
  *
- * More information at: https://docs.docker.com/desktop/features/model-runner/
+ * More information at: EXTERNAL_URL_REMOVED
  */
 class Docker extends OpenAI implements ModelInstaller {
   static providerName = "docker";

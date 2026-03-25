@@ -1,6 +1,6 @@
 import { AllMediaTypes, ModelProvider } from "../types.js";
 
-// See https://ai.google.dev/gemini-api/docs/models
+// See EXTERNAL_URL_REMOVED
 export const Gemini: ModelProvider = {
   models: [
     {

@@ -172,12 +172,8 @@ describe("E2E Scenarios", () => {
     expect(proxyOllamaModel.defaultCompletionOptions?.stream).toBe(false);
 
     expect(config?.rules?.length).toBe(2);
-    expect(config?.docs?.[0]?.startUrl).toBe(
-      "https://docs.python.org/release/3.13.1",
-    );
-    expect(config?.docs?.[0]?.rootUrl).toBe(
-      "https://docs.python.org/release/3.13.1",
-    );
+    expect(config?.docs?.[0]?.startUrl).toBe("EXTERNAL_URL_REMOVED");
+    expect(config?.docs?.[0]?.rootUrl).toBe("EXTERNAL_URL_REMOVED");
 
     // Test that proxy can correctly resolve secrets
     const decodedAnthropicSecretLocation = decodeSecretLocation(
@@ -256,9 +252,7 @@ describe("E2E Scenarios", () => {
     expect(config?.rules?.length).toBe(3); // Now 3 with the injected block
 
     // Check the original doc is still there
-    expect(config?.docs?.[0]?.startUrl).toBe(
-      "https://docs.python.org/release/3.13.1",
-    );
+    expect(config?.docs?.[0]?.startUrl).toBe("EXTERNAL_URL_REMOVED");
 
     // Check the injected doc block was added
     expect(

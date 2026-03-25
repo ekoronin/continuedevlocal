@@ -30,10 +30,10 @@ describe("AskSage Adapter Tests", () => {
     const api = constructLlmApi({
       provider: "askSage",
       apiKey: "test-api-key",
-      apiBase: "https://api.asksage.ai/server",
+      apiBase: "EXTERNAL_URL_REMOVED",
       env: {
         email: "test@example.com",
-        userApiUrl: "https://api.asksage.ai/user",
+        userApiUrl: "EXTERNAL_URL_REMOVED",
       },
     });
     expect(api).toBeDefined();
@@ -44,7 +44,7 @@ describe("AskSage Adapter Tests", () => {
       config: {
         provider: "askSage",
         apiKey: "test-api-key",
-        apiBase: "https://api.asksage.ai/server",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionNonStream",
       params: [
@@ -55,7 +55,7 @@ describe("AskSage Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.asksage.ai/server/query",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -82,7 +82,7 @@ describe("AskSage Adapter Tests", () => {
       config: {
         provider: "askSage",
         apiKey: "test-api-key",
-        apiBase: "https://api.asksage.ai/server",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionNonStream",
       params: [
@@ -96,7 +96,7 @@ describe("AskSage Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.asksage.ai/server/query",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -124,7 +124,7 @@ describe("AskSage Adapter Tests", () => {
       config: {
         provider: "askSage",
         apiKey: "test-api-key",
-        apiBase: "https://api.asksage.ai/server",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionNonStream",
       params: [
@@ -139,7 +139,7 @@ describe("AskSage Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.asksage.ai/server/query",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -170,7 +170,7 @@ describe("AskSage Adapter Tests", () => {
       config: {
         provider: "askSage",
         apiKey: "test-api-key",
-        apiBase: "https://api.asksage.ai/server",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionNonStream",
       params: [
@@ -198,7 +198,7 @@ describe("AskSage Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.asksage.ai/server/query",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -251,7 +251,7 @@ describe("AskSage Adapter Tests", () => {
       config: {
         provider: "askSage",
         apiKey: "test-api-key",
-        apiBase: "https://api.asksage.ai/server",
+        apiBase: "EXTERNAL_URL_REMOVED",
       },
       methodToTest: "chatCompletionStream",
       params: [
@@ -263,7 +263,7 @@ describe("AskSage Adapter Tests", () => {
         new AbortController().signal,
       ],
       expectedRequest: {
-        url: "https://api.asksage.ai/server/query",
+        url: "EXTERNAL_URL_REMOVED",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

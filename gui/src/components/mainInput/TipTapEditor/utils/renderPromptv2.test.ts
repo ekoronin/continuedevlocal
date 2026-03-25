@@ -28,12 +28,12 @@ describe("getPromptV2ContextRequests", () => {
   });
 
   it("should handle URL attachments", async () => {
-    const rawContent = "Content with URL @https://example.com";
+    const rawContent = "Content with URL @EXTERNAL_URL_REMOVED";
     const command = getTestPromptV2Command(rawContent);
     const requests = await getPromptV2ContextRequests(ideMessenger, command);
     expect(requests).toHaveLength(1);
     expect(requests[0].provider).toBe("url");
-    expect(requests[0].query).toBe("https://example.com");
+    expect(requests[0].query).toBe("EXTERNAL_URL_REMOVED");
   });
 
   it("should resolve file attachments", async () => {

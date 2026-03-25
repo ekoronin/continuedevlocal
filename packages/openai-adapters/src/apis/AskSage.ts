@@ -28,8 +28,8 @@ import {
   RerankCreateParams,
 } from "./base.js";
 
-const DEFAULT_API_URL = "https://api.asksage.ai/server";
-const DEFAULT_USER_API_URL = "https://api.asksage.ai/user";
+const DEFAULT_API_URL = "EXTERNAL_URL_REMOVED";
+const DEFAULT_USER_API_URL = "EXTERNAL_URL_REMOVED";
 const TOKEN_TTL = 3600000; // 1 hour in milliseconds
 
 /**

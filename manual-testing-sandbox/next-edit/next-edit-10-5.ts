@@ -12,7 +12,7 @@ let _config = {
   maxProjectsPerUser: 5,
   defaultPriority: "medium",
   enableNotifications: true,
-  serverUrl: "https://api.example.com/v1",
+  serverUrl: "EXTERNAL_URL_REMOVED",
 };
 
 // Mixed utility functions and business logic

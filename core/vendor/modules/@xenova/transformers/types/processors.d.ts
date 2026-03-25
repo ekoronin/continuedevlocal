@@ -707,7 +707,7 @@ export class OwlViTProcessor extends Processor {}
  * **Example:** Run an image through a processor.
  * ```javascript
  * let processor = await AutoProcessor.from_pretrained('Xenova/clip-vit-base-patch16');
- * let image = await RawImage.read('https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/football-match.jpg');
+ * let image = await RawImage.read('EXTERNAL_URL_REMOVED);
  * let image_inputs = await processor(image);
  * // {
  * //   "pixel_values": {

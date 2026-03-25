@@ -12,7 +12,7 @@ import { DEFAULT_REASONING_TOKENS } from "../constants.js";
 class Cohere extends BaseLLM {
   static providerName = "cohere";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.cohere.ai/v2",
+    apiBase: "EXTERNAL_URL_REMOVED",
     maxEmbeddingBatchSize: 96,
   };
   static maxStopSequences = 5;
@@ -128,7 +128,7 @@ class Cohere extends BaseLLM {
               options.reasoningBudgetTokens ?? DEFAULT_REASONING_TOKENS,
           }
         : // Reasoning is enabled by default for models that support it.
-          // https://docs.cohere.com/reference/chat-stream#request.body.thinking
+          // EXTERNAL_URL_REMOVED
           { type: "disabled" as const },
       tools: options.tools?.map((tool) => ({
         type: "function",
@@ -210,9 +210,9 @@ class Cohere extends BaseLLM {
     let lastToolUseId: string | undefined;
     let lastToolUseName: string | undefined;
     for await (const value of streamSse(resp)) {
-      // https://docs.cohere.com/v2/docs/streaming#stream-events
+      // EXTERNAL_URL_REMOVED
       switch (value.type) {
-        // https://docs.cohere.com/v2/docs/streaming#content-delta
+        // EXTERNAL_URL_REMOVED
         case "content-delta":
           if (value.delta.message.content.thinking) {
             yield {
@@ -226,7 +226,7 @@ class Cohere extends BaseLLM {
             content: value.delta.message.content.text,
           };
           break;
-        // https://docs.cohere.com/reference/chat-stream#request.body.messages.assistant.tool_plan
+        // EXTERNAL_URL_REMOVED
         case "tool-plan-delta":
           yield {
             role: "thinking",

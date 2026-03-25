@@ -59,7 +59,7 @@ if (BROWSER_ENV) {
   throw new Error("Unable to load image processing library.");
 }
 
-// Defined here: https://github.com/python-pillow/Pillow/blob/a405e8406b83f8bfb8916e93971edc7407b8b1ff/src/libImaging/Imaging.h#L262-L268
+// Defined here: EXTERNAL_URL_REMOVED
 const RESAMPLING_MAPPING = {
   0: "nearest",
   1: "lanczos",
@@ -109,7 +109,7 @@ export class RawImage {
    *
    * **Example:** Read image from a URL.
    * ```javascript
-   * let image = await RawImage.read('https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/football-match.jpg');
+   * let image = await RawImage.read('EXTERNAL_URL_REMOVED);
    * // RawImage {
    * //   "data": Uint8ClampedArray [ 25, 25, 25, 19, 19, 19, ... ],
    * //   "width": 800,
@@ -379,8 +379,8 @@ export class RawImage {
           break;
 
         case "lanczos":
-          // https://github.com/python-pillow/Pillow/discussions/5519
-          // https://github.com/lovell/sharp/blob/main/docs/api-resize.md
+          // EXTERNAL_URL_REMOVED
+          // EXTERNAL_URL_REMOVED
           img = img.resize({
             width,
             height,

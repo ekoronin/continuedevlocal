@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 
 /**
- * This is copied from here: https://posthog.com/tutorials/single-page-app-pageviews#tracking-pageviews-in-nextjs-app-router
+ * This is copied from here: EXTERNAL_URL_REMOVED
  * They don't have a non-NextJS doc for React apps.
  */
 export default function PostHogPageView() {

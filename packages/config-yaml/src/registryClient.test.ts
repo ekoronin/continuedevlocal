@@ -57,17 +57,17 @@ describe("RegistryClient", () => {
   describe("constructor", () => {
     it("should use default apiBase if not provided", () => {
       const client = new RegistryClient();
-      expect((client as any).apiBase).toBe("https://api.continue.dev/");
+      expect((client as any).apiBase).toBe("EXTERNAL_URL_REMOVED");
     });
 
     it("should append trailing slash to apiBase if missing", () => {
-      const client = new RegistryClient({ apiBase: "https://example.com" });
-      expect((client as any).apiBase).toBe("https://example.com/");
+      const client = new RegistryClient({ apiBase: "EXTERNAL_URL_REMOVED" });
+      expect((client as any).apiBase).toBe("EXTERNAL_URL_REMOVED");
     });
 
     it("should keep trailing slash if apiBase already has one", () => {
-      const client = new RegistryClient({ apiBase: "https://example.com/" });
-      expect((client as any).apiBase).toBe("https://example.com/");
+      const client = new RegistryClient({ apiBase: "EXTERNAL_URL_REMOVED" });
+      expect((client as any).apiBase).toBe("EXTERNAL_URL_REMOVED");
     });
 
     it("should store the accessToken if provided", () => {

@@ -1,15 +1,15 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<!-- Plugin Configuration File. Read more: EXTERNAL_URL_REMOVED -->
 <idea-plugin>
     <id>com.github.continuedev.continueintellijextension</id>
     <name>Continue</name>
-    <vendor url="https://www.continue.dev/">continue-dev</vendor>
+    <vendor url="EXTERNAL_URL_REMOVED">continue-dev</vendor>
     <change-notes>
-        <![CDATA[View the latest release notes on <a href="https://github.com/continuedev/continue/releases">GitHub</a>]]></change-notes>
+        <![CDATA[View the latest release notes on <a href="EXTERNAL_URL_REMOVED">GitHub</a>]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>org.jetbrains.plugins.terminal</depends>
 
-    <!-- See here for why this is optional:  https://github.com/continuedev/continue/issues/2775#issuecomment-2535620877-->
+    <!-- See here for why this is optional:  EXTERNAL_URL_REMOVED>
     <depends optional="true" config-file="continueintellijextension-withJSON.xml">
         com.intellij.modules.json
     </depends>

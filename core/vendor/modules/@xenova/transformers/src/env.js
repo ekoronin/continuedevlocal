@@ -52,13 +52,10 @@ const localModelPath = RUNNING_LOCALLY
   ? path.join(__dirname, DEFAULT_LOCAL_MODEL_PATH)
   : DEFAULT_LOCAL_MODEL_PATH;
 
-// Set path to wasm files. This is needed when running in a web worker.
-// https://onnxruntime.ai/docs/api/js/interfaces/Env.WebAssemblyFlags.html#wasmPaths
-// We use remote wasm files by default to make it easier for newer users.
-// In practice, users should probably self-host the necessary .wasm files.
+// Set path to wasm files. The secure build keeps these local-only.
 onnx_env.wasm.wasmPaths = RUNNING_LOCALLY
   ? path.join(__dirname, "/dist/")
-  : `https://cdn.jsdelivr.net/npm/@xenova/transformers@${VERSION}/dist/`;
+  : "/dist/";
 
 /**
  * Global variable used to control execution. This provides users a simple way to configure Transformers.js.
@@ -66,9 +63,9 @@ onnx_env.wasm.wasmPaths = RUNNING_LOCALLY
  * allowing users to set these variables if they want to.
  * @property {string} __dirname Directory name of module. Useful for resolving local paths.
  * @property {string} version This version of Transformers.js.
- * @property {boolean} allowRemoteModels Whether to allow loading of remote files, defaults to `true`.
+ * @property {boolean} allowRemoteModels Whether to allow loading of remote files.
  * If set to `false`, it will have the same effect as setting `local_files_only=true` when loading pipelines, models, tokenizers, processors, etc.
- * @property {string} remoteHost Host URL to load models from. Defaults to the Hugging Face Hub.
+ * @property {string} remoteHost Host string to load models from when remote loading is enabled.
  * @property {string} remotePathTemplate Path template to fill in and append to `remoteHost` when loading models.
  * @property {boolean} allowLocalModels Whether to allow loading of local files, defaults to `true`.
  * If set to `false`, it will skip the local file check and try to load the model from the remote host.
@@ -79,7 +76,7 @@ onnx_env.wasm.wasmPaths = RUNNING_LOCALLY
  * @property {string} cacheDir The directory to use for caching files with the file system. By default, it is `./.cache`.
  * @property {boolean} useCustomCache Whether to use a custom cache system (defined by `customCache`), defaults to `false`.
  * @property {Object} customCache The custom cache to use. Defaults to `null`. Note: this must be an object which
- * implements the `match` and `put` functions of the Web Cache API. For more information, see https://developer.mozilla.org/en-US/docs/Web/API/Cache
+ * implements the `match` and `put` functions of the Web Cache API.
  */
 export const env = {
   /////////////////// Backends settings ///////////////////
@@ -95,8 +92,8 @@ export const env = {
   version: VERSION,
 
   /////////////////// Model settings ///////////////////
-  allowRemoteModels: true,
-  remoteHost: "https://huggingface.co/",
+  allowRemoteModels: false,
+  remoteHost: "",
   remotePathTemplate: "{model}/resolve/{revision}/",
 
   allowLocalModels: true,

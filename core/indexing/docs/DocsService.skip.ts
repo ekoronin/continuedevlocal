@@ -16,9 +16,9 @@
 //   let docsService: DocsService;
 
 //   const mockSiteConfig: SiteIndexingConfig = {
-//     startUrl: "https://amplified.dev/",
+//     startUrl: "EXTERNAL_URL_REMOVED",
 //     title: "Test repo",
-//     faviconUrl: "https://github.com/favicon.ico",
+//     faviconUrl: "EXTERNAL_URL_REMOVED",
 //   };
 
 //   /**

@@ -24,10 +24,10 @@ export function dispatchCallback(progress_callback, data) {
  *
  * @param {Object} data The object to reverse.
  * @returns {Object} The reversed object.
- * @see https://ultimatecourses.com/blog/reverse-object-keys-and-values-in-javascript
+ * @see EXTERNAL_URL_REMOVED
  */
 export function reverseDictionary(data) {
-  // https://ultimatecourses.com/blog/reverse-object-keys-and-values-in-javascript
+  // EXTERNAL_URL_REMOVED
   return Object.fromEntries(
     Object.entries(data).map(([key, value]) => [value, key]),
   );
@@ -84,7 +84,7 @@ export const Callable = /** @type {any} */ (
  * @param {*} val The value to check.
  * @returns {boolean} True if the value is a `TypedArray`, false otherwise.
  *
- * Adapted from https://stackoverflow.com/a/71091338/13989043
+ * Adapted from EXTERNAL_URL_REMOVED
  */
 export function isTypedArray(val) {
   return val?.prototype?.__proto__?.constructor?.name === "TypedArray";
@@ -146,7 +146,7 @@ export function pop(obj, key, defaultValue = undefined) {
 
 /**
  * Efficiently merge arrays, creating a new copy.
- * Adapted from https://stackoverflow.com/a/6768642/13989043
+ * Adapted from EXTERNAL_URL_REMOVED
  * @param  {Array[]} arrs Arrays to merge.
  * @returns {Array} The merged array.
  */
@@ -162,7 +162,7 @@ export function mergeArrays(...arrs) {
  */
 export function product(...a) {
   // Cartesian product of items
-  // Adapted from https://stackoverflow.com/a/43053803
+  // Adapted from EXTERNAL_URL_REMOVED
   return a.reduce((a, b) => a.flatMap((d) => b.map((e) => [d, e])));
 }
 
