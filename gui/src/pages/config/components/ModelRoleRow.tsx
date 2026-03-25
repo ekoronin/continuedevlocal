@@ -15,6 +15,8 @@ interface ModelRoleRowProps {
   onSelect: (model: ModelDescription | null) => void;
   onConfigure: (model: ModelDescription | null) => void;
   setupURL: string;
+  disableConfigure?: boolean;
+  configureTooltip?: string;
   shortcut?: ReactNode;
 }
 
@@ -27,6 +29,8 @@ export function ModelRoleRow({
   onSelect,
   onConfigure,
   setupURL,
+  disableConfigure = false,
+  configureTooltip = "Configure",
   shortcut,
 }: ModelRoleRowProps) {
   return (
@@ -51,11 +55,12 @@ export function ModelRoleRow({
           />
         </div>
         {selectedModel && (
-          <ToolTip content="Configure">
+          <ToolTip content={configureTooltip}>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => onConfigure(selectedModel)}
+              disabled={disableConfigure}
               className="text-description hover:enabled:text-foreground my-0 h-6 w-6 p-0"
             >
               <Cog6ToothIcon className="h-4 w-4 flex-shrink-0" />

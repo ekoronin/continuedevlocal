@@ -15,6 +15,10 @@ import { updateSelectedModelByRole } from "../../redux/thunks/updateSelectedMode
 import { getMetaKeyLabel, isMetaEquivalentKeyPressed } from "../../util";
 import { CONFIG_ROUTES } from "../../util/navigation";
 import {
+  SECURE_BUILD_CONFIGURATION_LOCKED,
+  SECURE_BUILD_LOCKED_ACTION_TOOLTIP,
+} from "../../util/secureBuild";
+import {
   Button,
   Listbox,
   ListboxButton,
@@ -109,6 +113,8 @@ function ModelOption({
           size="sm"
           className="text-description-muted hover:enabled:text-foreground my-0 h-4 w-4 p-0 opacity-0 transition-opacity group-hover:opacity-100"
           onClick={handleConfigureClick}
+          disabled={SECURE_BUILD_CONFIGURATION_LOCKED}
+          title={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
         >
           <Cog6ToothIcon className="h-3.5 w-3.5" />
         </Button>
@@ -271,6 +277,8 @@ function ModelSelect() {
                 variant="ghost"
                 size="sm"
                 className="my-0 h-5 w-5 p-0"
+                disabled={SECURE_BUILD_CONFIGURATION_LOCKED}
+                title={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
               >
                 <Cog6ToothIcon className="text-description h-3.5 w-3.5" />
               </Button>
@@ -307,10 +315,15 @@ function ModelSelect() {
                   <Divider className="!mb-0" />
                   <ListboxOption
                     key={options.length}
-                    onClick={onClickAddModel}
+                    onClick={
+                      SECURE_BUILD_CONFIGURATION_LOCKED
+                        ? undefined
+                        : onClickAddModel
+                    }
                     value={"addModel" as any}
                     fontSizeModifier={-2}
-                    className="px-2 py-2"
+                    className={`px-2 py-2 ${SECURE_BUILD_CONFIGURATION_LOCKED ? "cursor-not-allowed opacity-50" : ""}`}
+                    disabled={SECURE_BUILD_CONFIGURATION_LOCKED}
                   >
                     <span className="text-description text-2xs flex flex-row items-center">
                       <PlusIcon className="mr-1.5 h-3.5 w-3.5" />

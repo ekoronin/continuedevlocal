@@ -11,6 +11,10 @@ import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
 import { setDialogMessage, setShowDialog } from "../../../redux/slices/uiSlice";
 import { updateSelectedModelByRole } from "../../../redux/thunks/updateSelectedModelByRole";
 import { getMetaKeyLabel, isJetBrains } from "../../../util";
+import {
+  SECURE_BUILD_CONFIGURATION_LOCKED,
+  SECURE_BUILD_LOCKED_ACTION_TOOLTIP,
+} from "../../../util/secureBuild";
 import { ConfigHeader } from "../components/ConfigHeader";
 import { ModelRoleRow } from "../components/ModelRoleRow";
 
@@ -83,7 +87,12 @@ export function ModelsSection() {
       <ConfigHeader
         title="Models"
         onAddClick={handleAddModel}
-        addButtonTooltip="Add model"
+        addButtonTooltip={
+          SECURE_BUILD_CONFIGURATION_LOCKED
+            ? SECURE_BUILD_LOCKED_ACTION_TOOLTIP
+            : "Add model"
+        }
+        disabledAddButton={SECURE_BUILD_CONFIGURATION_LOCKED}
       />
 
       <Card>
@@ -114,6 +123,8 @@ export function ModelsSection() {
           onSelect={(model) => handleRoleUpdate("chat", model)}
           onConfigure={handleConfigureModel}
           setupURL={MODEL_DOCS_URLS.chat.setup}
+          disableConfigure={SECURE_BUILD_CONFIGURATION_LOCKED}
+          configureTooltip={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
         />
 
         <Divider />
@@ -140,6 +151,8 @@ export function ModelsSection() {
           onSelect={(model) => handleRoleUpdate("autocomplete", model)}
           onConfigure={handleConfigureModel}
           setupURL={MODEL_DOCS_URLS.autocomplete.setup}
+          disableConfigure={SECURE_BUILD_CONFIGURATION_LOCKED}
+          configureTooltip={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
         />
 
         {/* Jetbrains has a model selector inline */}
@@ -173,6 +186,8 @@ export function ModelsSection() {
               onSelect={(model) => handleRoleUpdate("edit", model)}
               onConfigure={handleConfigureModel}
               setupURL={MODEL_DOCS_URLS.edit.setup}
+              disableConfigure={SECURE_BUILD_CONFIGURATION_LOCKED}
+              configureTooltip={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
             />
           </>
         )}
@@ -195,6 +210,8 @@ export function ModelsSection() {
               onSelect={(model) => handleRoleUpdate("apply", model)}
               onConfigure={handleConfigureModel}
               setupURL="https://docs.continue.dev/customize/model-roles/apply"
+              disableConfigure={SECURE_BUILD_CONFIGURATION_LOCKED}
+              configureTooltip={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
             />
 
             <Divider />
@@ -208,6 +225,8 @@ export function ModelsSection() {
               onSelect={(model) => handleRoleUpdate("embed", model)}
               onConfigure={handleConfigureModel}
               setupURL="https://docs.continue.dev/customize/model-roles/embeddings"
+              disableConfigure={SECURE_BUILD_CONFIGURATION_LOCKED}
+              configureTooltip={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
             />
 
             <Divider />
@@ -221,6 +240,8 @@ export function ModelsSection() {
               onSelect={(model) => handleRoleUpdate("rerank", model)}
               onConfigure={handleConfigureModel}
               setupURL="https://docs.continue.dev/customize/model-roles/reranking"
+              disableConfigure={SECURE_BUILD_CONFIGURATION_LOCKED}
+              configureTooltip={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
             />
           </div>
         </Toggle>

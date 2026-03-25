@@ -19,6 +19,7 @@ import {
 import { useFontSize } from "../../../components/ui/font";
 import { useAppSelector } from "../../../redux/hooks";
 import { addTool, setToolPolicy } from "../../../redux/slices/uiSlice";
+import { SECURE_BUILD_CONFIGURATION_LOCKED } from "../../../util/secureBuild";
 
 interface ToolPolicyItemProps {
   tool: Tool;
@@ -53,6 +54,7 @@ export function ToolPolicyItem(props: ToolPolicyItemProps) {
   const fontSize = useFontSize(-2);
 
   const disabled =
+    SECURE_BUILD_CONFIGURATION_LOCKED ||
     !props.isGroupEnabled ||
     (mode === "plan" &&
       props.tool.group === BUILT_IN_GROUP_NAME &&

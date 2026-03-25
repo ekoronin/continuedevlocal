@@ -63,6 +63,7 @@ import {
   setupProviderConfig,
   setupQuickstartConfig,
 } from "./config/onboarding";
+import { SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE } from "./config/secure/secureConfig";
 import {
   createNewGlobalRuleFile,
   createNewWorkspaceBlockFile,
@@ -379,11 +380,7 @@ export class Core {
     });
 
     on("config/addModel", (msg) => {
-      const model = msg.data.model;
-      addModel(model, msg.data.role);
-      void this.configHandler.reloadConfig(
-        "Model added (config/addModel message)",
-      );
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/deleteModel", (msg) => {
@@ -402,34 +399,15 @@ export class Core {
     });
 
     on("config/newAssistantFile", async (msg) => {
-      await createNewAssistantFile(this.ide, undefined);
-      await this.configHandler.refreshAll(
-        "Assistant file created (config/newAssistantFile message)",
-      );
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/addLocalWorkspaceBlock", async (msg) => {
-      await createNewWorkspaceBlockFile(
-        this.ide,
-        msg.data.blockType,
-        msg.data.baseFilename,
-      );
-      walkDirCache.invalidate();
-      await this.configHandler.reloadConfig(
-        "Local block created (config/addLocalWorkspaceBlock message)",
-      );
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/addGlobalRule", async (msg) => {
-      try {
-        await createNewGlobalRuleFile(this.ide, msg.data?.baseFilename);
-        walkDirCache.invalidate();
-        await this.configHandler.reloadConfig(
-          "Global rule created (config/addGlobalRule message)",
-        );
-      } catch (error) {
-        throw error;
-      }
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/deleteRule", async (msg) => {

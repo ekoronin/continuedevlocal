@@ -2,6 +2,8 @@ import { AssistantUnrolled } from "@continuedev/config-yaml";
 
 export const SECURE_PROFILE_ID = "secure-local";
 export const SECURE_PROFILE_TITLE = "Secure Local Config";
+export const SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE =
+  "Configuration editing is disabled in the secure local build.";
 
 export const SECURE_ALLOWED_LLM_PROVIDERS = [
   "docker",

@@ -31,6 +31,10 @@ import { IdeMessengerContext } from "../../../context/IdeMessenger";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
 import { updateConfig } from "../../../redux/slices/configSlice";
 import { selectCurrentOrg } from "../../../redux/slices/profilesSlice";
+import {
+  SECURE_BUILD_CONFIGURATION_LOCKED,
+  SECURE_BUILD_LOCKED_ACTION_TOOLTIP,
+} from "../../../util/secureBuild";
 import { ConfigHeader } from "../components/ConfigHeader";
 import { ToolPoliciesGroup } from "../components/ToolPoliciesGroup";
 
@@ -504,7 +508,12 @@ export function ToolsSection() {
           title="MCP Servers"
           variant="sm"
           onAddClick={handleAddMcpServer}
-          addButtonTooltip="Add MCP server"
+          addButtonTooltip={
+            SECURE_BUILD_CONFIGURATION_LOCKED
+              ? SECURE_BUILD_LOCKED_ACTION_TOOLTIP
+              : "Add MCP server"
+          }
+          disabledAddButton={SECURE_BUILD_CONFIGURATION_LOCKED}
           showAddButton={!disableMcp}
         />
         {disableMcp ? (

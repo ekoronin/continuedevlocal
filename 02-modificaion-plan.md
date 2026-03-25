@@ -45,7 +45,7 @@ Disallowed:
 
 - any external/public network access
 - any runtime config that changes endpoint/provider/tool policy
-- dynamic loading of user-defined assistants/rules/prompts/models/MCP from disk
+- dynamic loading of user-defined assistants/rules/models/MCP from disk
 - control-plane/Hub/telemetry/error-reporting traffic
 
 ### Recommended Product Shape
@@ -89,6 +89,241 @@ The secure fork should behave like a locked appliance:
 - targeted integration tests
 - VS Code bundle build
 - test report
+
+## Build and Packaging Findings
+
+These findings were discovered during implementation and should be treated as part of the actual plan for producing a working hardened `.vsix`.
+
+### Build Bootstrap Requirements
+
+The repo cannot be treated as a single-step `npm install && npm run package` build in a clean environment. The practical build path is:
+
+1. Install root dependencies.
+2. Install package-local dependencies in `core/`, `gui/`, `extensions/vscode/`, and the local workspace packages consumed by `core`.
+3. Build local workspace packages before building `core`, because `core` imports package outputs rather than only raw sources.
+4. Build `core`.
+5. Build `gui`.
+6. Package `extensions/vscode`.
+
+Observed workspace packages that needed local install/build support for the hardened path:
+
+- `packages/config-types`
+- `packages/config-yaml`
+- `packages/fetch`
+- `packages/llm-info`
+- `packages/openai-adapters`
+- `packages/terminal-security`
+
+### Native Module / Python Requirement
+
+`sqlite3` and related native module install/build steps required forcing Python to a working system interpreter:
+
+- use `PYTHON=/usr/bin/python3`
+
+This should be documented as a build prerequisite for local packaging on macOS, because the environment’s default Python may not include the pieces `node-gyp` expects.
+
+### Packaging-Specific Changes Required
+
+The hardened extension removed repository metadata and public URLs from the VS Code extension manifest. That exposed a packaging issue:
+
+- `vsce` refused packaging because the extension README still contained relative image links and external link rewriting assumptions normally satisfied by repository metadata
+
+To make packaging deterministic without reintroducing external repository metadata into the shipped extension:
+
+- simplify `extensions/vscode/README.md` into a self-contained local README
+- update `extensions/vscode/scripts/package.js` to pass:
+  - `--allow-missing-repository`
+  - `--no-rewrite-relative-links`
+
+Files involved:
+
+- [`extensions/vscode/scripts/package.js`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/extensions/vscode/scripts/package.js)
+- [`extensions/vscode/README.md`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/extensions/vscode/README.md)
+
+### Install / Reinstall Procedure
+
+The correct install path for validation is:
+
+```bash
+code --install-extension /absolute/path/to/extensions/vscode/build/continue-<version>.vsix --force
+```
+
+Then reload VS Code:
+
+- `Developer: Reload Window`
+
+This forced reinstall step matters, because repeated testing of hardened UI/activation changes otherwise risks using a stale installed extension.
+
+## UI Hardening Findings
+
+These findings were discovered after exercising the packaged extension UI and should be considered a required hardening layer in addition to core/network hardening.
+
+### Why UI Hardening Is Required
+
+Even after config loading was frozen and network paths were removed, the shipped UI still exposed actions that implied mutability:
+
+- add model
+- configure model
+- add config
+- add rule
+- toggle built-in rules
+- add MCP server
+- edit or manage MCP-related config paths
+
+Those actions were not merely cosmetic. Some of them still triggered backend IPC actions that created files such as:
+
+- `.continue/agents/new-config.yaml`
+- `.continue/mcpServers/new-mcp-server.yaml`
+- `.continue/mcpServers/new-mcp-server-1.yaml`
+
+Therefore the secure build must harden both:
+
+1. the React UI controls
+2. the underlying core message handlers that actually create mutable config artifacts
+
+### UI Locking Strategy
+
+Preferred strategy:
+
+- keep sections visible so users understand what is present in the product
+- disable unsafe actions instead of removing entire sections
+- show a secure-build tooltip explaining why the action is unavailable
+- reject the corresponding backend IPC requests even if some UI path is missed
+
+This is more defensible than relying on UI-only disabling.
+
+### Shared UI Secure-Build Flag
+
+Add a shared UI flag/constants module so the disabled-state behavior is centralized and consistent across config pages:
+
+- [`gui/src/util/secureBuild.ts`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/util/secureBuild.ts)
+
+Purpose:
+
+- define that configuration editing is locked in the secure build
+- provide common tooltip text for disabled actions
+
+### Header / Plus Button Controls
+
+The config page headers used reusable add-button components, so disabling the UI required changes in shared header controls:
+
+- [`gui/src/pages/config/components/ConfigHeader.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/components/ConfigHeader.tsx)
+- [`gui/src/components/DropdownButton.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/components/DropdownButton.tsx)
+
+Why:
+
+- these components power the `+` actions for models, rules, configs, and MCP sections
+- they needed an explicit disabled state, not just conditional hiding
+
+### Models UI
+
+Unsafe UI paths identified:
+
+- top-level `Add model`
+- role-level configure gear buttons for Chat / Autocomplete / Edit
+- model-picker dropdown actions such as `Add Chat model`
+- model settings gear inside the model selector dropdown
+
+Files to modify:
+
+- [`gui/src/pages/config/sections/ModelsSection.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/sections/ModelsSection.tsx)
+- [`gui/src/pages/config/components/ModelRoleRow.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/components/ModelRoleRow.tsx)
+- [`gui/src/components/modelSelection/ModelSelect.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/components/modelSelection/ModelSelect.tsx)
+
+Effect:
+
+- users can still see the selected built-in models
+- users cannot add or reconfigure models from the secure build UI
+
+### Rules UI
+
+Unsafe UI paths identified:
+
+- `Add rules`
+- toggling built-in secure rules
+- editing built-in default/system rules
+
+Files to modify:
+
+- [`gui/src/pages/config/sections/RulesSection.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/sections/RulesSection.tsx)
+
+Required behavior:
+
+- built-in rules with no `sourceFile` must be treated as immutable
+- secure built-in rules must not be toggleable
+- add-rule actions must be disabled in the secure build
+- prompt handling remains allowed because prompts are local content and not a network surface
+
+### Configs UI
+
+Unsafe UI path identified:
+
+- `Add config`
+
+File to modify:
+
+- [`gui/src/pages/config/sections/ConfigsSection.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/sections/ConfigsSection.tsx)
+
+Effect:
+
+- the section remains visible
+- creating new assistant/config YAML files from the UI is disabled
+
+### Tools / MCP UI
+
+Unsafe UI paths identified:
+
+- `Add MCP server`
+- MCP management actions that imply mutable MCP configuration ownership
+- tool policy toggles that let the user materially change runtime behavior
+
+Files to modify:
+
+- [`gui/src/pages/config/sections/ToolsSection.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/sections/ToolsSection.tsx)
+- [`gui/src/pages/config/components/ToolPoliciesGroup.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/components/ToolPoliciesGroup.tsx)
+- [`gui/src/pages/config/components/ToolPolicyItem.tsx`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/gui/src/pages/config/components/ToolPolicyItem.tsx)
+
+Effect:
+
+- built-in and MCP tool groups stay visible
+- policies become read-only in the secure build
+- new MCP config files are not created from the UI
+
+### Backend Enforcement for UI Actions
+
+UI disabling alone is insufficient because several actions go through core message handlers that can still create files if triggered indirectly.
+
+Core enforcement point:
+
+- [`core/core.ts`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/core/core.ts)
+
+Message handlers that must be blocked for the secure build:
+
+- `config/addModel`
+- `config/newAssistantFile`
+- `config/addLocalWorkspaceBlock`
+- `config/addGlobalRule`
+
+Allowed exception:
+
+- `config/newPromptFile` remains enabled, because prompts are local content and not a network surface
+
+Secure-build error message source:
+
+- [`core/config/secure/secureConfig.ts`](/Users/evgenij.koronin_1/Documents/Interviews/Beamtrail/ContinueDevLocal/core/config/secure/secureConfig.ts)
+
+### Relationship to Existing Core Hardening
+
+The UI hardening layer does not replace immutable-config hardening. It sits on top of it.
+
+The full secure behavior requires all of the following together:
+
+- immutable secure config loading
+- network allowlist enforcement
+- provider/tool/model registry pruning
+- telemetry/control-plane removal
+- disabled UI mutation paths
+- backend rejection of config-creation IPC actions
 
 ## File-Level Plan
 
@@ -575,7 +810,9 @@ Effect:
 - no PostHog traffic
 
 ### `core/util/sentry/SentryLogger.ts`
+
 ### `core/util/sentry/constants.ts`
+
 ### `core/util/sentry/anonymization.ts`
 
 What they do:
