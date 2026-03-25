@@ -19,8 +19,8 @@ if (!fs.existsSync("build")) {
 const isPreRelease = args.includes("--pre-release");
 
 let command = isPreRelease
-  ? "npx @vscode/vsce package --out ./build --pre-release --no-dependencies" // --yarn"
-  : "npx @vscode/vsce package --out ./build --no-dependencies"; // --yarn";
+  ? "npx @vscode/vsce package --out ./build --pre-release --no-dependencies --allow-missing-repository --no-rewrite-relative-links" // --yarn"
+  : "npx @vscode/vsce package --out ./build --no-dependencies --allow-missing-repository --no-rewrite-relative-links"; // --yarn";
 
 if (target) {
   command += ` --target ${target}`;

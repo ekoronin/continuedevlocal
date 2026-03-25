@@ -1,18 +1,9 @@
-import fs from "fs";
-import path from "path";
-
 import { IContextProvider } from "core";
 import { ConfigHandler } from "core/config/ConfigHandler";
-import { EXTENSION_NAME, getControlPlaneEnv } from "core/control-plane/env";
+import { EXTENSION_NAME } from "core/control-plane/env";
 import { Core } from "core/core";
 import { FromCoreProtocol, ToCoreProtocol } from "core/protocol";
 import { InProcessMessenger } from "core/protocol/messenger";
-import {
-  getConfigJsonPath,
-  getConfigTsPath,
-  getConfigYamlPath,
-  getContinueGlobalPath,
-} from "core/util/paths";
 import { v4 as uuidv4 } from "uuid";
 import * as vscode from "vscode";
 
@@ -30,12 +21,8 @@ import { registerAllCodeLensProviders } from "../lang-server/codeLens";
 import { registerAllPromptFilesCompletionProviders } from "../lang-server/promptFileCompletions";
 import EditDecorationManager from "../quickEdit/EditDecorationManager";
 import { QuickEdit } from "../quickEdit/QuickEditQuickPick";
-import { setupRemoteConfigSync } from "../stubs/activation";
 import { UriEventHandler } from "../stubs/uriHandler";
-import {
-  getControlPlaneSessionInfo,
-  WorkOsAuthProvider,
-} from "../stubs/WorkOsAuthProvider";
+import { WorkOsAuthProvider } from "../stubs/WorkOsAuthProvider";
 import { Battery } from "../util/battery";
 import { FileSearch } from "../util/FileSearch";
 import { VsCodeIdeUtils } from "../util/ideUtils";
@@ -179,7 +166,6 @@ export class VsCodeExtension {
     // Register auth provider
     this.workOsAuthProvider = new WorkOsAuthProvider(context, this.uriHandler);
 
-    void this.workOsAuthProvider.refreshSessions();
     context.subscriptions.push(this.workOsAuthProvider);
 
     this.editDecorationManager = new EditDecorationManager(context);
@@ -303,12 +289,6 @@ export class VsCodeExtension {
       this.ide,
     );
     resolveVerticalDiffManager?.(this.verticalDiffManager);
-
-    void setupRemoteConfigSync(() =>
-      this.configHandler.reloadConfig.bind(this.configHandler)(
-        "Remote config sync",
-      ),
-    );
 
     void this.configHandler.loadConfig().then(async ({ config }) => {
       const shouldUseFullFileDiff = await getUsingFullFileDiff();
@@ -437,49 +417,6 @@ export class VsCodeExtension {
     // Disabled due to performance issues
     // registerDebugTracker(this.sidebar.webviewProtocol, this.ide);
 
-    // Listen for file saving - use global file watcher so that changes
-    // from outside the window are also caught
-    fs.watchFile(getConfigJsonPath(), { interval: 1000 }, async (stats) => {
-      if (stats.size === 0) {
-        return;
-      }
-      await this.configHandler.reloadConfig(
-        "Global JSON config updated - fs file watch",
-      );
-    });
-
-    fs.watchFile(
-      getConfigYamlPath("vscode"),
-      { interval: 1000 },
-      async (stats) => {
-        if (stats.size === 0) {
-          return;
-        }
-        await this.configHandler.reloadConfig(
-          "Global YAML config updated - fs file watch",
-        );
-      },
-    );
-
-    fs.watchFile(getConfigTsPath(), { interval: 1000 }, (stats) => {
-      if (stats.size === 0) {
-        return;
-      }
-      void this.configHandler.reloadConfig("config.ts updated - fs file watch");
-    });
-
-    // watch global rules directory for changes
-    const globalRulesDir = path.join(getContinueGlobalPath(), "rules");
-    if (fs.existsSync(globalRulesDir)) {
-      fs.watch(globalRulesDir, { recursive: true }, (eventType, filename) => {
-        if (filename && filename.endsWith(".md")) {
-          void this.configHandler.reloadConfig(
-            "Global rules directory updated - fs file watch",
-          );
-        }
-      });
-    }
-
     // Initialize document content cache for tracking pre-edit content
     vscode.workspace.onDidOpenTextDocument((document) => {
       initDocumentContentCache(document);
@@ -546,7 +483,7 @@ export class VsCodeExtension {
       });
     });
 
-    // TODO merge this and re-enable https://github.com/continuedev/continue/pull/8364
+    // Reserved for future document-history re-enable work.
     // vscode.workspace.onDidOpenTextDocument(async (event) => {
     //   const ast = await getAst(event.fileName, event.getText());
     //   if (ast) {
@@ -557,33 +494,6 @@ export class VsCodeExtension {
     //     );
     //   }
     // });
-
-    // When GitHub sign-in status changes, reload config
-    vscode.authentication.onDidChangeSessions(async (e) => {
-      const env = await getControlPlaneEnv(this.ide.getIdeSettings());
-      if (e.provider.id === env.AUTH_TYPE) {
-        void vscode.commands.executeCommand(
-          "setContext",
-          "continue.isSignedInToControlPlane",
-          true,
-        );
-
-        const sessionInfo = await getControlPlaneSessionInfo(true, false);
-        void this.core.invoke("didChangeControlPlaneSessionInfo", {
-          sessionInfo,
-        });
-      } else {
-        void vscode.commands.executeCommand(
-          "setContext",
-          "continue.isSignedInToControlPlane",
-          false,
-        );
-
-        if (e.provider.id === "github") {
-          this.configHandler.reloadConfig("Github sign-in status changed");
-        }
-      }
-    });
 
     // Listen for editor changes to clean up decorations when editor closes.
     vscode.window.onDidChangeVisibleTextEditors(async () => {

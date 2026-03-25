@@ -12,20 +12,10 @@ import {
 import { GlobalContext } from "../util/GlobalContext.js";
 
 import EventEmitter from "node:events";
-import {
-  AuthType,
-  ControlPlaneSessionInfo,
-} from "../control-plane/AuthTypes.js";
-import { getControlPlaneEnv } from "../control-plane/env.js";
-import { PolicySingleton } from "../control-plane/PolicySingleton.js";
+import { ControlPlaneSessionInfo } from "../control-plane/AuthTypes.js";
 import { Logger } from "../util/Logger.js";
-import { Telemetry } from "../util/posthog.js";
-import {
-  getAllDotContinueDefinitionFiles,
-  LoadAssistantFilesOptions,
-} from "./loadLocalAssistants.js";
+import { LoadAssistantFilesOptions } from "./loadLocalAssistants.js";
 import LocalProfileLoader from "./profile/LocalProfileLoader.js";
-import PlatformProfileLoader from "./profile/PlatformProfileLoader.js";
 import {
   OrganizationDescription,
   OrgWithProfiles,
@@ -171,57 +161,8 @@ export class ConfigHandler {
     orgs: OrgWithProfiles[];
     errors?: ConfigValidationError[];
   }> {
-    const errors: ConfigValidationError[] = [];
-    const isSignedIn = await this.controlPlaneClient.isSignedIn();
-    if (isSignedIn) {
-      try {
-        // TODO use policy returned with org, not policy endpoint
-        const policyResponse = await this.controlPlaneClient.getPolicy();
-        PolicySingleton.getInstance().policy = policyResponse;
-        const orgDescriptions =
-          await this.controlPlaneClient.listOrganizations();
-        const orgsWithPolicy = orgDescriptions.map((d) => ({
-          ...d,
-          policy: policyResponse?.policy,
-        }));
-
-        if (policyResponse?.policy?.allowOtherOrgs === false) {
-          if (orgsWithPolicy.length === 0) {
-            return { orgs: [] };
-          } else {
-            const firstOrg = await this.getNonPersonalHubOrg(orgsWithPolicy[0]);
-            return { orgs: [firstOrg] };
-          }
-        }
-        const orgs = await Promise.all([
-          this.getPersonalHubOrg(),
-          ...orgsWithPolicy.map((org) => this.getNonPersonalHubOrg(org)),
-        ]);
-        // TODO make try/catch more granular here, to catch specific org errors
-        return { orgs };
-      } catch (e) {
-        errors.push({
-          fatal: false,
-          message: `Error loading Continue Hub assistants${e instanceof Error ? ":\n" + e.message : ""}`,
-        });
-      }
-    } else {
-      PolicySingleton.getInstance().policy = null;
-    }
-    // Load local org if not signed in or hub orgs fail
-    try {
-      const orgs = [await this.getLocalOrg()];
-      return { orgs };
-    } catch (e) {
-      errors.push({
-        fatal: true,
-        message: `Error loading local assistants${e instanceof Error ? ":\n" + e.message : ""}`,
-      });
-      return {
-        orgs: [],
-        errors,
-      };
-    }
+    const orgs = [await this.getLocalOrg()];
+    return { orgs };
   }
 
   getSerializedOrgs(): SerializedOrgWithProfiles[] {
@@ -235,63 +176,17 @@ export class ConfigHandler {
     }));
   }
 
-  private async getHubProfiles(orgScopeId: string | null) {
-    const assistants = await this.controlPlaneClient.listAssistants(orgScopeId);
-
-    return await Promise.all(
-      assistants.map(async (assistant) => {
-        const profileLoader = await PlatformProfileLoader.create({
-          configResult: {
-            ...assistant.configResult,
-            config: assistant.configResult.config,
-          },
-          ownerSlug: assistant.ownerSlug,
-          packageSlug: assistant.packageSlug,
-          iconUrl: assistant.iconUrl,
-          versionSlug: assistant.configResult.config?.version ?? "latest",
-          controlPlaneClient: this.controlPlaneClient,
-          ide: this.ide,
-          llmLogger: this.llmLogger,
-          rawYaml: assistant.rawYaml,
-          orgScopeId: orgScopeId,
-        });
-
-        return new ProfileLifecycleManager(profileLoader, this.ide);
-      }),
-    );
-  }
-
-  private async getNonPersonalHubOrg(
-    org: OrganizationDescription,
-  ): Promise<OrgWithProfiles> {
-    const localProfiles = await this.getLocalProfiles({
-      includeGlobal: false,
-      includeWorkspace: true,
-    });
-    const profiles = [...(await this.getHubProfiles(org.id)), ...localProfiles];
-    return this.rectifyProfilesForOrg(org, profiles);
-  }
-
   private PERSONAL_ORG_DESC: OrganizationDescription = {
     iconUrl: "",
     id: "personal",
-    name: "Personal",
+    name: "Secure Local",
     slug: undefined,
   };
-  private async getPersonalHubOrg() {
-    const localProfiles = await this.getLocalProfiles({
-      includeGlobal: true,
-      includeWorkspace: true,
-    });
-    const hubProfiles = await this.getHubProfiles(null);
-    const profiles = [...hubProfiles, ...localProfiles];
-    return this.rectifyProfilesForOrg(this.PERSONAL_ORG_DESC, profiles);
-  }
 
   private async getLocalOrg() {
     const localProfiles = await this.getLocalProfiles({
       includeGlobal: true,
-      includeWorkspace: true,
+      includeWorkspace: false,
     });
     return this.rectifyProfilesForOrg(this.PERSONAL_ORG_DESC, localProfiles);
   }
@@ -341,45 +236,10 @@ export class ConfigHandler {
   }
 
   async getLocalProfiles(options: LoadAssistantFilesOptions) {
-    /**
-     * Users can define as many local agents as they want in a `.continue/agents` (or previous .continue/assistants) folder
-     */
-
-    // Local customization disabled for on-premise deployments
-    const env = await getControlPlaneEnv(this.ide.getIdeSettings());
-    if (env.AUTH_TYPE === AuthType.OnPrem) {
-      return [];
-    }
-
     const localProfiles: ProfileLifecycleManager[] = [];
 
     if (options.includeGlobal) {
       localProfiles.push(this.globalLocalProfileManager);
-    }
-
-    if (options.includeWorkspace) {
-      const assistantFiles = await getAllDotContinueDefinitionFiles(
-        this.ide,
-        { ...options, fileExtType: "yaml" },
-        "assistants",
-      );
-      const agentFiles = await getAllDotContinueDefinitionFiles(
-        this.ide,
-        { ...options, fileExtType: "yaml" },
-        "agents",
-      );
-      const profiles = [...assistantFiles, ...agentFiles].map((assistant) => {
-        return new LocalProfileLoader(
-          this.ide,
-          this.controlPlaneClient,
-          this.llmLogger,
-          assistant,
-        );
-      });
-      const localAssistantProfiles = profiles.map(
-        (profile) => new ProfileLifecycleManager(profile, this.ide),
-      );
-      localProfiles.push(...localAssistantProfiles);
     }
 
     return localProfiles;
@@ -403,43 +263,7 @@ export class ConfigHandler {
   async updateControlPlaneSessionInfo(
     sessionInfo: ControlPlaneSessionInfo | undefined,
   ) {
-    const currentSession = await this.controlPlaneClient.sessionInfoPromise;
-    const newSession = sessionInfo;
-
-    let reload = false;
-    let isLogin = false;
-    if (newSession) {
-      if (currentSession) {
-        if (
-          newSession.AUTH_TYPE !== AuthType.OnPrem &&
-          currentSession.AUTH_TYPE !== AuthType.OnPrem
-        ) {
-          if (newSession.account.id !== currentSession.account.id) {
-            // session id change (non-on-prem)
-            reload = true;
-          }
-        }
-      } else {
-        // log in
-        reload = true;
-        isLogin = true;
-      }
-    } else {
-      if (currentSession) {
-        // log out
-        reload = true;
-      }
-    }
-
-    if (reload) {
-      this.controlPlaneClient = new ControlPlaneClient(
-        Promise.resolve(sessionInfo),
-        this.ide,
-      );
-      this.abortCascade();
-      await this.cascadeInit("Control plane session info update", isLogin);
-    }
-    return reload;
+    return false;
   }
 
   // Org id: check id validity, save selection, switch and reload
@@ -505,7 +329,6 @@ export class ConfigHandler {
   // Because of e.g. MCP singleton and docs service using things from config
   // Could improve this
   async reloadConfig(reason: string, injectErrors?: ConfigValidationError[]) {
-    const startTime = performance.now();
     this.totalConfigReloads += 1;
     // console.log(`Reloading config (#${this.totalConfigLoads}): ${reason}`); // Uncomment to see config loading logs
     if (!this.currentProfile) {
@@ -542,25 +365,6 @@ export class ConfigHandler {
     this.notifyConfigListeners({ config, errors, configLoadInterrupted });
 
     this.initter.emit("init");
-
-    // Track config loading telemetry
-    const endTime = performance.now();
-    const duration = endTime - startTime;
-    const isSignedIn = await this.controlPlaneClient.isSignedIn();
-
-    const profileDescription = this.currentProfile.profileDescription;
-    const telemetryData: Record<string, any> = {
-      duration,
-      reason,
-      totalConfigLoads: this.totalConfigReloads,
-      configLoadInterrupted,
-      profileType: profileDescription.profileType,
-      isPersonalOrg: this.currentOrg?.id === this.PERSONAL_ORG_DESC.id,
-      errorCount: errors.length,
-      isSignedIn,
-    };
-
-    void Telemetry.capture("config_reload", telemetryData);
 
     if (errors.length) {
       Logger.error("Errors loading config: ", errors);
@@ -637,11 +441,9 @@ export class ConfigHandler {
     }
 
     if (profile.profileDescription.profileType === "local") {
-      const configFile = element?.sourceFile ?? profile.profileDescription.uri;
-      await this.ide.openFile(configFile);
-    } else {
-      const env = await getControlPlaneEnv(this.ide.getIdeSettings());
-      await this.ide.openUrl(`${env.APP_URL}${openProfileId}`);
+      if (element?.sourceFile) {
+        await this.ide.openFile(element.sourceFile);
+      }
     }
   }
 

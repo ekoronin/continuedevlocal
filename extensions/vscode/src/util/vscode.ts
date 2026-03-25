@@ -1,6 +1,7 @@
 import { machineIdSync } from "node-machine-id";
 import * as URI from "uri-js";
 import * as vscode from "vscode";
+import { getCurrentExtensionUri } from "./extensionMetadata";
 
 export function translate(range: vscode.Range, lines: number): vscode.Range {
   return new vscode.Range(
@@ -22,7 +23,11 @@ export function getNonce() {
 }
 
 export function getExtensionUri(): vscode.Uri {
-  return vscode.extensions.getExtension("Continue.continue")!.extensionUri;
+  const extensionUri = getCurrentExtensionUri();
+  if (!extensionUri) {
+    throw new Error("Continue extension metadata is not initialized.");
+  }
+  return extensionUri;
 }
 
 export function getViewColumnOfFile(
