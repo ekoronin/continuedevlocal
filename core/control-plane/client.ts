@@ -46,8 +46,7 @@ export interface CreditStatus {
   hasPurchasedCredits: boolean;
 }
 
-export const TRIAL_PROXY_URL =
-  "https://proxy-server-blue-l6vsfbzhba-uw.a.run.app";
+export const TRIAL_PROXY_URL = "http://127.0.0.1/";
 
 export interface RemoteSessionMetadata extends BaseSessionMetadata {
   isRemote: true;

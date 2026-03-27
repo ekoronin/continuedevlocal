@@ -119,7 +119,7 @@ install_from_main() {
         exit 1
     fi
 
-    echo "✅ Found workflow run: https://github.com/$REPO/actions/runs/$run_id"
+    echo "✅ Found workflow run: EXTERNAL_URL_REMOVED"
     
     # Try to get the original PR number from the workflow run
     local original_pr=$(gh run view "$run_id" --repo "$REPO" --json displayTitle --jq '.displayTitle' | grep -o "pull request #[0-9]*" | grep -o "[0-9]*" || echo "")
@@ -352,18 +352,18 @@ check_and_install_if_new() {
     fi
     
     if [ "$current_run_id" != "$last_run_id" ]; then
-        echo "$(date): 🔄 New build detected (https://github.com/$REPO/runs/$current_run_id), installing..."
+        echo "$(date): 🔄 New build detected (EXTERNAL_URL_REMOVED), installing..."
         
         # Install from main silently
         if install_from_main > /dev/null 2>&1; then
             echo "$current_run_id" > "$last_run_file"
-            echo "$(date): ✅ Successfully installed new build from https://github.com/$REPO/actions/runs/$current_run_id"
+            echo "$(date): ✅ Successfully installed new build from EXTERNAL_URL_REMOVED"
         else
             echo "$(date): ❌ Failed to install new build" >&2
             return 1
         fi
     else
-        echo "$(date): 🔍 No new builds (current: https://github.com/$REPO/actions/runs/$current_run_id)"
+        echo "$(date): 🔍 No new builds (current: EXTERNAL_URL_REMOVED)"
     fi
 }
 

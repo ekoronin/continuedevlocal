@@ -121,7 +121,7 @@ runs:
       run: |
         # Create directory for scripts
         mkdir -p .continue-action-scripts
-        
+
         # Check if we're running in the Continue repo itself (scripts exist locally)
         if [ -f "actions/general-review/scripts/buildPrompt.js" ] && [ -f "actions/general-review/scripts/writeMarkdown.js" ]; then
           echo "Running in Continue repo - using local scripts from current checkout"
@@ -132,25 +132,25 @@ runs:
           
           # Download scripts from Continue repo
           echo "Downloading buildPrompt.js..."
-          curl -sSL https://raw.githubusercontent.com/continuedev/continue/main/actions/general-review/scripts/buildPrompt.js \
+          curl -sSL EXTERNAL_URL_REMOVED \
             -o .continue-action-scripts/buildPrompt.js
           
           echo "Downloading writeMarkdown.js..."
-          curl -sSL https://raw.githubusercontent.com/continuedev/continue/main/actions/general-review/scripts/writeMarkdown.js \
+          curl -sSL EXTERNAL_URL_REMOVED \
             -o .continue-action-scripts/writeMarkdown.js
         fi
-        
+
         # Verify scripts exist
         if [ ! -f .continue-action-scripts/buildPrompt.js ]; then
           echo "Error: buildPrompt.js not found"
           exit 1
         fi
-        
+
         if [ ! -f .continue-action-scripts/writeMarkdown.js ]; then
           echo "Error: writeMarkdown.js not found"
           exit 1
         fi
-        
+
         echo "Scripts ready:"
         ls -lh .continue-action-scripts/
 
@@ -185,7 +185,7 @@ runs:
             .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0];
 
           // Get workflow run URL
-          const workflowRunUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+          const workflowRunUrl = `EXTERNAL_URL_REMOVED`;
 
           // Create initial "review in progress" message
           let initialMessage = `${marker}\n**🔄 Review In Progress**\n\n`;
@@ -200,7 +200,7 @@ runs:
           initialMessage += `- PR #${prNumber}\n\n`;
           initialMessage += `⏱️ This typically takes 1-2 minutes.\n\n`;
           initialMessage += `[View live progress →](${workflowRunUrl})\n\n`;
-          initialMessage += `---\n<!-- ${new Date().toISOString()} | Powered by Continue (https://continue.dev) -->`;
+          initialMessage += `---\n<!-- ${new Date().toISOString()} | Powered by Continue (EXTERNAL_URL_REMOVED) -->`;
 
           if (existingComment) {
             // Check if comment is less than 1 hour old
@@ -388,7 +388,7 @@ runs:
               reviewContent = fs.readFileSync('code_review.md', 'utf8');
             } else {
               // Build direct link to workflow logs
-              const workflowRunUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+              const workflowRunUrl = `EXTERNAL_URL_REMOVED`;
               reviewContent = `⚠️ AI review completed but no review output was generated.\n\n**Likely cause:** Expired CONTINUE_API_KEY or missing continuedev/review-bot assistant\n\n[📋 View workflow logs](${workflowRunUrl}) for details.`;
             }
 
@@ -408,7 +408,7 @@ runs:
 
             // Add footer with timestamp and branding
             const timestamp = new Date().toISOString();
-            reviewContent += `\n\n---\n<!-- ${timestamp} | Powered by Continue (https://continue.dev) -->`;
+            reviewContent += `\n\n---\n<!-- ${timestamp} | Powered by Continue (EXTERNAL_URL_REMOVED) -->`;
 
             // Look for existing review comment to update (sticky comment)
             const marker = '<!-- continue-agent-review -->';

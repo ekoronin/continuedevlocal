@@ -1,8 +1,8 @@
 /*
 This is a patched version of index.js from node-fetch 3.3.2 (see packages/fetch/node_modules/node-fetch/src/index.js)
-This is to fix "Premature close" errors caused by chunked encoding assumptions - see https://github.com/continuedev/continue/issues/5502
+This is to fix "Premature close" errors caused by chunked encoding assumptions - see EXTERNAL_URL_REMOVED
 The patch adjusts boundary chunk detection logic (see "PATCH" comment next to patch)
-And is based on https://github.com/node-fetch/node-fetch/issues/1576
+And is based on EXTERNAL_URL_REMOVED
 */
 
 /**
@@ -10,7 +10,7 @@ And is based on https://github.com/node-fetch/node-fetch/issues/1576
  *
  * a request API compatible with window.fetch
  *
- * All spec algorithm step numbers are based on https://fetch.spec.whatwg.org/commit-snapshots/ae716822cb3a61843226cd090eefc6589446c1d2/.
+ * All spec algorithm step numbers are based on EXTERNAL_URL_REMOVED
  */
 
 import { Buffer } from "node:buffer";
@@ -253,7 +253,7 @@ export default async function fetch(url, options_) {
             // For example, a redirect from "foo.com" to either "foo.com" or "sub.foo.com"
             // will forward the sensitive headers, but a redirect to "bar.com" will not.
             // headers will also be ignored when following a redirect to a domain using
-            // a different protocol. For example, a redirect from "https://foo.com" to "http://foo.com"
+            // a different protocol. For example, a redirect from "EXTERNAL_URL_REMOVED" to "EXTERNAL_URL_REMOVED"
             // will not forward the sensitive headers
             if (
               !isDomainOrSubdomain(request.url, locationURL) ||
@@ -330,7 +330,7 @@ export default async function fetch(url, options_) {
           reject(error);
         }
       });
-      // see https://github.com/nodejs/node/pull/29376
+      // see EXTERNAL_URL_REMOVED
       /* c8 ignore next 3 */
       if (process.version < "v12.10") {
         response_.on("aborted", abortAndFinalize);
@@ -401,7 +401,7 @@ export default async function fetch(url, options_) {
           }
         });
         raw.once("data", (chunk) => {
-          // See http://stackoverflow.com/questions/37519828
+          // See EXTERNAL_URL_REMOVED
           if ((chunk[0] & 0x0f) === 0x08) {
             body = pump(body, zlib.createInflate(), (error) => {
               if (error) {
@@ -421,7 +421,7 @@ export default async function fetch(url, options_) {
         });
         raw.once("end", () => {
           // Some old IIS servers return zero-length OK deflate responses, so
-          // 'data' is never emitted. See https://github.com/node-fetch/node-fetch/pull/903
+          // 'data' is never emitted. See EXTERNAL_URL_REMOVED
           if (!response) {
             response = new Response(body, responseOptions);
             resolve(response);
@@ -489,7 +489,7 @@ function fixResponseChunkedTransferBadEnding(request, errorCallback) {
     // };
 
     // PATCH - THIS IS WHERE THE PATCH IS - FIXES BOUNDARY CHUNKING ISSUE
-    // See https://github.com/node-fetch/node-fetch/issues/1576
+    // See EXTERNAL_URL_REMOVED
     const onData = (buf) => {
       properLastChunkReceived = Buffer.compare(buf.slice(-5), LAST_CHUNK) === 0;
 

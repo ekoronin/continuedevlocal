@@ -754,8 +754,7 @@ export default class DocsService {
     if (!provider) {
       void this.ide.showToast(
         "error",
-        "Set up an embeddings model to use the @docs context provider. See: " +
-          "https://docs.continue.dev/customize/model-roles/embeddings",
+        "Set up a local embeddings model to use the @docs context provider.",
       );
       return [];
     }

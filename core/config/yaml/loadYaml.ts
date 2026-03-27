@@ -187,8 +187,20 @@ export async function configYamlToContinueConfig(options: {
   uniqueId: string;
   llmLogger: ILLMLogger;
   workOsAccessToken: string | undefined;
+  options?: {
+    includePromptFiles?: boolean;
+    includeDocs?: boolean;
+    includeMcpServers?: boolean;
+    addDefaultEmbeddingsModel?: boolean;
+  };
 }): Promise<{ config: ContinueConfig; errors: ConfigValidationError[] }> {
   let { unrolledAssistant, ide, ideInfo, uniqueId, llmLogger } = options;
+  const conversionOptions = options.options ?? {};
+  const includePromptFiles = conversionOptions.includePromptFiles ?? true;
+  const includeDocs = conversionOptions.includeDocs ?? true;
+  const includeMcpServers = conversionOptions.includeMcpServers ?? true;
+  const addDefaultEmbeddingsModel =
+    conversionOptions.addDefaultEmbeddingsModel ?? true;
 
   const localErrors: ConfigValidationError[] = [];
 
@@ -235,61 +247,63 @@ export async function configYamlToContinueConfig(options: {
       continueConfig.requestOptions,
     ),
   }));
-  continueConfig.docs = config.docs?.map((doc) => ({
-    title: doc.name,
-    startUrl: doc.startUrl,
-    rootUrl: doc.rootUrl,
-    faviconUrl: doc.faviconUrl,
-    useLocalCrawling: doc.useLocalCrawling,
-    sourceFile: doc.sourceFile,
-  }));
+  continueConfig.docs = includeDocs
+    ? config.docs?.map((doc) => ({
+        title: doc.name,
+        startUrl: doc.startUrl,
+        rootUrl: doc.rootUrl,
+        faviconUrl: doc.faviconUrl,
+        useLocalCrawling: doc.useLocalCrawling,
+        sourceFile: doc.sourceFile,
+      }))
+    : [];
 
   // Prompt files -
-  try {
-    const promptFiles = await getAllPromptFiles(ide, undefined, true);
+  if (includePromptFiles) {
+    try {
+      const promptFiles = await getAllPromptFiles(ide, undefined, true);
 
-    promptFiles.forEach((file) => {
-      try {
-        const slashCommand = slashCommandFromPromptFile(
-          file.path,
-          file.content,
-        );
-        if (slashCommand) {
-          continueConfig.slashCommands?.push(slashCommand);
+      promptFiles.forEach((file) => {
+        try {
+          const slashCommand = slashCommandFromPromptFile(
+            file.path,
+            file.content,
+          );
+          if (slashCommand) {
+            continueConfig.slashCommands?.push(slashCommand);
+          }
+        } catch (e) {
+          const isRuleFile =
+            file.path.toLowerCase().includes("/rules/") ||
+            file.path.toLowerCase().includes("\\rules\\");
+
+          let message = `Failed to convert prompt file ${file.path} to slash command: ${e instanceof Error ? e.message : e}`;
+
+          if (isRuleFile) {
+            const isYamlError =
+              e instanceof Error &&
+              (e.name?.includes("YAML") || e.message.includes("flow sequence"));
+
+            const prefix = isYamlError
+              ? "Failed to parse rule definition"
+              : "Failed to process rule definition";
+
+            const errorDetails = e instanceof Error ? e.message : String(e);
+            message = `${prefix} ${file.path}: ${errorDetails}`;
+          }
+
+          localErrors.push({
+            fatal: false,
+            message,
+          });
         }
-      } catch (e) {
-        // If the file is in a rules directory, we can provide a more helpful error message
-        // because we know it's likely a rule definition
-        const isRuleFile =
-          file.path.toLowerCase().includes("/rules/") ||
-          file.path.toLowerCase().includes("\\rules\\");
-
-        let message = `Failed to convert prompt file ${file.path} to slash command: ${e instanceof Error ? e.message : e}`;
-
-        if (isRuleFile) {
-          const isYamlError =
-            e instanceof Error &&
-            (e.name?.includes("YAML") || e.message.includes("flow sequence"));
-
-          const prefix = isYamlError
-            ? "Failed to parse rule definition"
-            : "Failed to process rule definition";
-
-          const errorDetails = e instanceof Error ? e.message : String(e);
-          message = `${prefix} ${file.path}: ${errorDetails}`;
-        }
-
-        localErrors.push({
-          fatal: false,
-          message,
-        });
-      }
-    });
-  } catch (e) {
-    localErrors.push({
-      fatal: false,
-      message: `Error loading local prompt files: ${e instanceof Error ? e.message : e}`,
-    });
+      });
+    } catch (e) {
+      localErrors.push({
+        fatal: false,
+        message: `Error loading local prompt files: ${e instanceof Error ? e.message : e}`,
+      });
+    }
   }
 
   config.prompts?.forEach((prompt) => {
@@ -376,6 +390,7 @@ export async function configYamlToContinueConfig(options: {
 
   // Add transformers js to the embed models in vs code if not already added
   if (
+    addDefaultEmbeddingsModel &&
     ideInfo.ideType === "vscode" &&
     !continueConfig.modelsByRole.embed.find(
       (m) => m.providerName === "transformers.js",
@@ -396,7 +411,7 @@ export async function configYamlToContinueConfig(options: {
 
   const { providers, errors: contextErrors } = loadConfigContextProviders(
     config.context,
-    !!config.docs?.length,
+    includeDocs && !!config.docs?.length,
     ideInfo.ideType,
   );
 
@@ -406,22 +421,29 @@ export async function configYamlToContinueConfig(options: {
   // Trigger MCP server refreshes (Config is reloaded again once connected!)
   const mcpManager = MCPManagerSingleton.getInstance();
 
-  const orgPolicy = PolicySingleton.getInstance().policy;
-  if (orgPolicy?.policy?.allowMcpServers === false) {
-    await mcpManager.shutdown();
+  if (includeMcpServers) {
+    const orgPolicy = PolicySingleton.getInstance().policy;
+    if (orgPolicy?.policy?.allowMcpServers === false) {
+      await mcpManager.shutdown();
+    } else {
+      const mcpOptions: InternalMcpOptions[] = (config.mcpServers ?? []).map(
+        (server) =>
+          convertYamlMcpConfigToInternalMcpOptions(
+            server,
+            config.requestOptions,
+          ),
+      );
+      const { errors: jsonMcpErrors, mcpServers } = await loadJsonMcpConfigs(
+        ide,
+        true,
+        config.requestOptions,
+      );
+      localErrors.push(...jsonMcpErrors);
+      mcpOptions.push(...mcpServers);
+      mcpManager.setConnections(mcpOptions, false, { ide });
+    }
   } else {
-    const mcpOptions: InternalMcpOptions[] = (config.mcpServers ?? []).map(
-      (server) =>
-        convertYamlMcpConfigToInternalMcpOptions(server, config.requestOptions),
-    );
-    const { errors: jsonMcpErrors, mcpServers } = await loadJsonMcpConfigs(
-      ide,
-      true,
-      config.requestOptions,
-    );
-    localErrors.push(...jsonMcpErrors);
-    mcpOptions.push(...mcpServers);
-    mcpManager.setConnections(mcpOptions, false, { ide });
+    await mcpManager.shutdown();
   }
 
   return { config: continueConfig, errors: localErrors };

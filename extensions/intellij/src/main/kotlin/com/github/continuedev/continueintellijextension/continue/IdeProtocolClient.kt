@@ -45,7 +45,7 @@ class IdeProtocolClient(
      * Create a dispatcher with limited parallelism to prevent UI freezing.
      * Note that there are 64 total threads available to the IDE.
      *
-     * See this thread for details: https://github.com/continuedev/continue/issues/4098#issuecomment-2854865310
+     * See this thread for details: EXTERNAL_URL_REMOVED
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     private val limitedDispatcher = Dispatchers.IO.limitedParallelism(4)
@@ -80,7 +80,7 @@ class IdeProtocolClient(
                             "windowId" to continuePluginService.windowId,
                             "workspacePaths" to continuePluginService.workspacePaths,
                             "vscMachineId" to getMachineUniqueID(),
-                            "vscMediaUrl" to "http://continue",
+                            "vscMediaUrl" to "EXTERNAL_URL_REMOVED",
                         )
                         respond(jsonData)
                     }

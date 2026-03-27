@@ -249,7 +249,7 @@ export class CodeRenderer {
     const lines = code.split("\n");
     const actualHeight = lines.length * options.lineHeight;
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${options.dimensions.width}" height="${actualHeight}" shape-rendering="crispEdges">
+    const svg = `<svg xmlns="EXTERNAL_URL_REMOVED" width="${options.dimensions.width}" height="${actualHeight}" shape-rendering="crispEdges">
     <style>
       :root {
         --purple: rgb(112, 114, 209);

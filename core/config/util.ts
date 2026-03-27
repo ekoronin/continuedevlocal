@@ -119,7 +119,7 @@ export function getModelByRole<T extends keyof ExperimentalModelRoles>(
  * This check is to determine if the user is on an unsupported CPU
  * target for our Lance DB binaries.
  *
- * See here for details: https://github.com/continuedev/continue/issues/940
+ * See here for details: EXTERNAL_URL_REMOVED
  */
 export function isSupportedLanceDbCpuTargetForLinux(ide?: IDE) {
   const CPU_FEATURES_TO_CHECK = ["avx2", "fma"] as const;
@@ -137,7 +137,7 @@ export function isSupportedLanceDbCpuTargetForLinux(ide?: IDE) {
   const arch = os.arch();
 
   // This check only applies to x64
-  //https://github.com/lancedb/lance/issues/2195#issuecomment-2057841311
+  //EXTERNAL_URL_REMOVED
   if (arch !== "x64") {
     globalContext.update("isSupportedLanceDbCpuTargetForLinux", true);
     return true;
@@ -171,17 +171,10 @@ export function isSupportedLanceDbCpuTargetForLinux(ide?: IDE) {
 }
 
 async function showUnsupportedCpuToast(ide: IDE) {
-  const shouldOpenLink = await ide.showToast(
+  await ide.showToast(
     "warning",
     "Codebase indexing disabled - Your Linux system lacks required CPU features (AVX2, FMA)",
-    "Learn more",
   );
-
-  if (shouldOpenLink) {
-    void ide.openUrl(
-      "https://docs.continue.dev/troubleshooting#i-received-a-codebase-indexing-disabled---your-linux-system-lacks-required-cpu-features-avx2-fma-notification",
-    );
-  }
 }
 
 /**

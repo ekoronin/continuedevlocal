@@ -9,6 +9,7 @@ import { ToolTip } from "../../../components/gui/Tooltip";
 import { Card } from "../../../components/ui";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
 import { toggleToolGroupSetting } from "../../../redux/slices/uiSlice";
+import { SECURE_BUILD_CONFIGURATION_LOCKED } from "../../../util/secureBuild";
 import { ToolPolicyItem } from "./ToolPolicyItem";
 
 interface ToolPoliciesGroupProps {
@@ -96,7 +97,7 @@ export function ToolPoliciesGroup({
               onToggle={() => dispatch(toggleToolGroupSetting(groupName))}
               text=""
               size={10}
-              disabled={allToolsOff}
+              disabled={allToolsOff || SECURE_BUILD_CONFIGURATION_LOCKED}
             />
           </div>
         </ToolTip>

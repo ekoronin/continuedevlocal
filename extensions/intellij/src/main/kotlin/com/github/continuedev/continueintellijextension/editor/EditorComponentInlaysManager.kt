@@ -24,7 +24,7 @@ import kotlin.math.min
 
 /**
  * Copied from com.intellij.util.ui.codereview.diff.EditorComponentInlaysManager
- * via https://github.com/cursive-ide/component-inlay-example/blob/master/src/main/kotlin/inlays/EditorComponentInlaysManager.kt
+ * via EXTERNAL_URL_REMOVED
  */
 class EditorComponentInlaysManager(val editor: EditorImpl, private val onlyOneInlay: Boolean) : Disposable {
 

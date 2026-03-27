@@ -1,5 +1,5 @@
 # Qodana configuration:
-# https://www.jetbrains.com/help/qodana/qodana-yaml.html
+# EXTERNAL_URL_REMOVED
 
 version: 1.0
 linter: jetbrains/qodana-jvm-community:latest

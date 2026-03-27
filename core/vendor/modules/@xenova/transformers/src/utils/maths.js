@@ -279,7 +279,7 @@ function isPowerOfTwo(number) {
  *
  * P2FFT class provides functionality for performing Fast Fourier Transform on arrays
  * which are a power of two in length.
- * Code adapted from https://www.npmjs.com/package/fft.js
+ * Code adapted from EXTERNAL_URL_REMOVED
  */
 class P2FFT {
   /**
@@ -633,7 +633,7 @@ class P2FFT {
       }
     }
 
-    // TODO: Optimize once https://github.com/indutny/fft.js/issues/25 is fixed
+    // TODO: Optimize once EXTERNAL_URL_REMOVED is fixed
     // Loop through steps in decreasing order
     for (step >>= 2; step >= 2; step >>= 2) {
       len = (size / step) << 1;
@@ -767,7 +767,7 @@ class P2FFT {
  * NP2FFT class provides functionality for performing Fast Fourier Transform on arrays
  * which are not a power of two in length. In such cases, the chirp-z transform is used.
  *
- * For more information, see: https://math.stackexchange.com/questions/77118/non-power-of-2-ffts/77156#77156
+ * For more information, see: EXTERNAL_URL_REMOVED
  */
 class NP2FFT {
   /**

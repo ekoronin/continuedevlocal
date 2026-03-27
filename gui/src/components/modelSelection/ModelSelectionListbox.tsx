@@ -12,7 +12,11 @@ import {
   ListboxOptions,
   Transition,
 } from "../../components/ui";
-import { DisplayInfo } from "../../pages/AddNewModel/configs/models";
+
+export interface DisplayInfo {
+  title: string;
+  icon?: string;
+}
 
 interface ModelSelectionListboxProps {
   /** Model selection listbox for choosing AI providers */

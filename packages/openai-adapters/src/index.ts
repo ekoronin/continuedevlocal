@@ -128,52 +128,49 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
     case "continue-proxy":
       return new ContinueProxyApi(config);
     case "xAI":
-      return openAICompatible("https://api.x.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "zAI":
-      return openAICompatible("https://api.z.ai/api/paas/v4/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "voyage":
-      return openAICompatible("https://api.voyageai.com/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "mistral":
-      return openAICompatible("https://api.mistral.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "deepinfra":
-      return openAICompatible("https://api.deepinfra.com/v1/openai/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "vllm":
       return openAICompatible("http://localhost:8000/v1/", config);
     case "groq":
-      return openAICompatible("https://api.groq.com/openai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "sambanova":
-      return openAICompatible("https://api.sambanova.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "text-gen-webui":
       return openAICompatible("http://127.0.0.1:5000/v1/", config);
     case "cerebras":
-      return openAICompatible("https://api.cerebras.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "kindo":
-      return openAICompatible("https://llm.kindo.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "msty":
       return openAICompatible("http://localhost:10000", config);
     case "nvidia":
-      return openAICompatible("https://integrate.api.nvidia.com/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "ovhcloud":
-      return openAICompatible(
-        "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/",
-        config,
-      );
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "scaleway":
-      return openAICompatible("https://api.scaleway.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "fireworks":
-      return openAICompatible("https://api.fireworks.ai/inference/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "together":
-      return openAICompatible("https://api.together.xyz/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "ncompass":
-      return openAICompatible("https://api.ncompass.tech/v1", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "novita":
-      return openAICompatible("https://api.novita.ai/v3/openai", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "nebius":
-      return openAICompatible("https://api.studio.nebius.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "function-network":
-      return openAICompatible("https://api.function.network/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "tensorix":
-      return openAICompatible("https://api.tensorix.ai/v1/", config);
+      return openAICompatible("EXTERNAL_URL_REMOVED", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "llama.cpp":

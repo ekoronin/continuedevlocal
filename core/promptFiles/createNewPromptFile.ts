@@ -17,14 +17,13 @@ const FIRST_TIME_DEFAULT_PROMPT_FILE = `# This is an example ".prompt" file
   # @README.md
   # @src/test/test.py
   # @/Users/me/Desktop/my-project/src/test/test.py
-# 2. URLs, for example
-  # @https://example.com
+# 2. Local prompt files and approved local context providers
 # 3. Context providers, for example
   # @currentFile
   # @os
   # @repo-map
 
-# To learn more, see the full .prompt file reference: https://docs.continue.dev/features/prompt-files
+# This secure build does not include public reference links.
 name: Example
 description: Example prompt file
 ---

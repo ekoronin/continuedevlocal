@@ -3,7 +3,7 @@
 // So for now we will just use super fast gpt-tokenizer and apply safety buffers
 // I'm using rough estimates from this article to apply safety buffers to common tokenizers
 // which will have HIGHER token counts than gpt. Roughly using token ratio from article + 10%
-// https://medium.com/@disparate-ai/not-all-tokens-are-created-equal-7347d549af4d
+// EXTERNAL_URL_REMOVED
 const ANTHROPIC_TOKEN_MULTIPLIER = 1.23;
 const GEMINI_TOKEN_MULTIPLIER = 1.18;
 const MISTRAL_TOKEN_MULTIPLIER = 1.26;

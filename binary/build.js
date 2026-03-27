@@ -71,7 +71,7 @@ async function buildWithEsbuild() {
     },
 
     // To allow import.meta.path for transformers.js
-    // https://github.com/evanw/esbuild/issues/1492#issuecomment-893144483
+    // EXTERNAL_URL_REMOVED
     inject: ["./importMetaUrl.js"],
     define: { "import.meta.url": "importMetaUrl" },
   });
@@ -85,7 +85,7 @@ async function buildWithEsbuild() {
 
   cleanSlate();
 
-  // Informs of where to look for node_sqlite3.node https://www.npmjs.com/package/bindings#:~:text=The%20searching%20for,file%20is%20found
+  // Informs of where to look for node_sqlite3.node EXTERNAL_URL_REMOVED
   // This is only needed for our `pkg` command at build time
   fs.writeFileSync(
     "out/package.json",

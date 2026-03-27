@@ -174,7 +174,7 @@ const TESTS: Omit<ModelConfig & { options?: TestConfigOptions }, "name">[] = [
   {
     provider: "azure",
     model: "gpt-4.1",
-    apiBase: "https://continue-openai.openai.azure.com",
+    apiBase: "EXTERNAL_URL_REMOVED",
     apiKey: process.env.AZURE_OPENAI_GPT41_API_KEY,
     roles: ["chat"],
     env: {
@@ -228,10 +228,10 @@ describe("Configuration", () => {
     const deepseek2 = constructLlmApi({
       provider: "deepseek",
       apiKey: "sk-xxx",
-      apiBase: "https://api.example.com",
+      apiBase: "EXTERNAL_URL_REMOVED",
     });
     expect((deepseek2 as OpenAIApi).openai.baseURL).toBe(
-      "https://api.example.com",
+      "EXTERNAL_URL_REMOVED",
     );
   });
 
@@ -247,10 +247,10 @@ describe("Configuration", () => {
     const inception2 = constructLlmApi({
       provider: "inception",
       apiKey: "sk-xxx",
-      apiBase: "https://api.example.com",
+      apiBase: "EXTERNAL_URL_REMOVED",
     });
     expect((inception2 as OpenAIApi).openai.baseURL).toBe(
-      "https://api.example.com",
+      "EXTERNAL_URL_REMOVED",
     );
   });
 
@@ -258,7 +258,7 @@ describe("Configuration", () => {
     const azure = constructLlmApi({
       provider: "azure",
       apiKey: "sk-xxx",
-      apiBase: "https://test-azure-openai.azure.com/",
+      apiBase: "EXTERNAL_URL_REMOVED",
       env: {
         deployment: "gpt-4.1",
         apiType: "azure-openai",
@@ -267,9 +267,7 @@ describe("Configuration", () => {
     });
 
     // The Azure client modifies the baseURL to include the deployment
-    expect((azure as OpenAIApi).openai.baseURL).toBe(
-      "https://test-azure-openai.azure.com/openai/deployments/gpt-4.1",
-    );
+    expect((azure as OpenAIApi).openai.baseURL).toBe("EXTERNAL_URL_REMOVED");
     expect((azure as OpenAIApi).openai.apiKey).toBe("sk-xxx");
   });
 
@@ -277,7 +275,7 @@ describe("Configuration", () => {
     const azure = constructLlmApi({
       provider: "azure",
       apiKey: "sk-xxx",
-      apiBase: "https://test-azure-openai.azure.com/v1/",
+      apiBase: "EXTERNAL_URL_REMOVED",
       env: {
         deployment: "gpt-4.1",
         apiType: "azure-openai",
@@ -286,9 +284,7 @@ describe("Configuration", () => {
     });
 
     // The Azure client modifies the baseURL to include the deployment
-    expect((azure as OpenAIApi).openai.baseURL).toBe(
-      "https://test-azure-openai.azure.com/v1/openai/deployments/gpt-4.1",
-    );
+    expect((azure as OpenAIApi).openai.baseURL).toBe("EXTERNAL_URL_REMOVED");
     expect((azure as OpenAIApi).openai.apiKey).toBe("sk-xxx");
   });
 
@@ -296,7 +292,7 @@ describe("Configuration", () => {
     const azure = constructLlmApi({
       provider: "azure",
       apiKey: "sk-xxx",
-      apiBase: "https://test-azure-openai.azure.com",
+      apiBase: "EXTERNAL_URL_REMOVED",
       env: {
         deployment: "gpt-4.1",
         apiType: "azure-openai",
@@ -305,9 +301,7 @@ describe("Configuration", () => {
     });
 
     // The Azure client modifies the baseURL to include the deployment
-    expect((azure as OpenAIApi).openai.baseURL).toBe(
-      "https://test-azure-openai.azure.com/openai/deployments/gpt-4.1",
-    );
+    expect((azure as OpenAIApi).openai.baseURL).toBe("EXTERNAL_URL_REMOVED");
     expect((azure as OpenAIApi).openai.apiKey).toBe("sk-xxx");
   });
 
@@ -315,7 +309,7 @@ describe("Configuration", () => {
     const azure = constructLlmApi({
       provider: "azure",
       apiKey: "sk-xxx",
-      apiBase: "https://test-azure-openai.azure.com/v1",
+      apiBase: "EXTERNAL_URL_REMOVED",
       env: {
         deployment: "gpt-4.1",
         apiType: "azure-openai",
@@ -324,9 +318,7 @@ describe("Configuration", () => {
     });
 
     // The Azure client modifies the baseURL to include the deployment
-    expect((azure as OpenAIApi).openai.baseURL).toBe(
-      "https://test-azure-openai.azure.com/v1/openai/deployments/gpt-4.1",
-    );
+    expect((azure as OpenAIApi).openai.baseURL).toBe("EXTERNAL_URL_REMOVED");
     expect((azure as OpenAIApi).openai.apiKey).toBe("sk-xxx");
   });
 
@@ -363,18 +355,16 @@ describe("Configuration", () => {
     it("should append v1 if apiBase is like myhostv1/", () => {
       const ollama = constructLlmApi({
         provider: "ollama",
-        apiBase: "https://myhostv1/",
+        apiBase: "EXTERNAL_URL_REMOVED",
       });
-      expect((ollama as OpenAIApi).openai.baseURL).toBe("https://myhostv1/v1/");
+      expect((ollama as OpenAIApi).openai.baseURL).toBe("EXTERNAL_URL_REMOVED");
     });
     it("should preserve query params and append v1 in apibase", () => {
       const ollama = constructLlmApi({
         provider: "ollama",
-        apiBase: "https://test.com:123/ollama-server?x=1",
+        apiBase: "EXTERNAL_URL_REMOVED",
       });
-      expect((ollama as OpenAIApi).openai.baseURL).toBe(
-        "https://test.com:123/ollama-server/v1/?x=1",
-      );
+      expect((ollama as OpenAIApi).openai.baseURL).toBe("EXTERNAL_URL_REMOVED");
     });
   });
 

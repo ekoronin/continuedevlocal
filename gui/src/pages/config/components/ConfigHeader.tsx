@@ -8,6 +8,7 @@ interface ConfigHeaderProps {
   subtext?: string;
   onAddClick?: () => void;
   addButtonTooltip?: string;
+  disabledAddButton?: boolean;
   className?: string;
   variant?: "default" | "sm";
   showAddButton?: boolean;
@@ -18,6 +19,7 @@ export function ConfigHeader({
   subtext,
   onAddClick,
   addButtonTooltip = "Add item",
+  disabledAddButton = false,
   className = "",
   variant = "default",
   showAddButton = true,
@@ -44,6 +46,7 @@ export function ConfigHeader({
             onClick={onAddClick}
             variant="icon"
             size={isSmall ? "sm" : "lg"}
+            disabled={disabledAddButton}
           >
             <PlusIcon className={isSmall ? "h-2.5 w-2.5" : "h-3 w-3"} />
           </Button>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "EXTERNAL_URL_REMOVED">
 <plist version="1.0">
 <dict>
 	<key>fileTypes</key>
@@ -305,7 +305,7 @@
 		</dict>
 		<dict>
 			<key>comment</key>
-			<string>List of SQL99 built-in functions from http://www.oreilly.com/catalog/sqlnut/chapter/ch04.html</string>
+			<string>List of SQL99 built-in functions from EXTERNAL_URL_REMOVED</string>
 			<key>match</key>
 			<string>(?i)\b(CURRENT_(DATE|TIME(STAMP)?|USER)|(SESSION|SYSTEM)_USER)\b</string>
 			<key>name</key>
@@ -313,7 +313,7 @@
 		</dict>
 		<dict>
 			<key>comment</key>
-			<string>List of SQL99 built-in functions from http://www.oreilly.com/catalog/sqlnut/chapter/ch04.html</string>
+			<string>List of SQL99 built-in functions from EXTERNAL_URL_REMOVED</string>
 			<key>match</key>
 			<string>(?i)\b(AVG|COUNT|MIN|MAX|SUM)(?=\s*\()</string>
 			<key>name</key>

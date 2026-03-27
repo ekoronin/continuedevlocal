@@ -16,7 +16,7 @@ class DummyLLM extends BaseLLM {
       model: "some-model",
       maxTokens: 4096,
     },
-    apiBase: "https://api.test-api-dummy.com/v1/",
+    apiBase: "EXTERNAL_URL_REMOVED",
   };
 }
 describe("BaseLLM", () => {
@@ -51,7 +51,7 @@ describe("BaseLLM", () => {
         llmRequestHook: () => {},
         apiKey: "testApiKey",
         aiGatewaySlug: "testSlug",
-        apiBase: "https://api.example.com",
+        apiBase: "EXTERNAL_URL_REMOVED",
         accountId: "testAccountId",
         deployment: "davinci",
         apiVersion: "v1",
@@ -73,7 +73,7 @@ describe("BaseLLM", () => {
       expect(instance.logger).toBe(llmLogger);
       expect(instance.apiKey).toBe("testApiKey");
       expect(instance.aiGatewaySlug).toBe("testSlug");
-      expect(instance.apiBase).toBe("https://api.example.com/");
+      expect(instance.apiBase).toBe("EXTERNAL_URL_REMOVED");
       expect(instance.accountId).toBe("testAccountId");
       expect(instance.deployment).toBe("davinci");
       expect(instance.apiVersion).toBe("v1");

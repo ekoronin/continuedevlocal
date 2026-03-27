@@ -29,7 +29,7 @@ window.addEventListener("unhandledrejection", (event) => {
   }
 });
 
-// https://github.com/vitest-dev/vitest/issues/821
+// EXTERNAL_URL_REMOVED
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({

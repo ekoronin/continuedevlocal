@@ -8,7 +8,7 @@ type MistralApiKeyType = "mistral" | "codestral";
 class Mistral extends OpenAI {
   static providerName = "mistral";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.mistral.ai/v1/",
+    apiBase: "EXTERNAL_URL_REMOVED",
     model: "codestral-latest",
     promptTemplates: {
       edit: codestralEditPrompt,
@@ -17,7 +17,7 @@ class Mistral extends OpenAI {
   };
 
   private async autodetectApiKeyType(): Promise<MistralApiKeyType> {
-    const mistralResp = await fetch("https://api.mistral.ai/v1/models", {
+    const mistralResp = await fetch("EXTERNAL_URL_REMOVED", {
       method: "GET",
       headers: this._getHeaders(),
     });
@@ -33,7 +33,7 @@ class Mistral extends OpenAI {
       options.model.includes("codestral") &&
       !options.model.includes("mamba")
     ) {
-      this.apiBase = options.apiBase ?? "https://codestral.mistral.ai/v1/";
+      this.apiBase = options.apiBase ?? "EXTERNAL_URL_REMOVED";
     }
 
     if (!this.apiBase?.endsWith("/")) {
@@ -46,10 +46,10 @@ class Mistral extends OpenAI {
         .then((keyType) => {
           switch (keyType) {
             case "codestral":
-              this.apiBase = "https://codestral.mistral.ai/v1/";
+              this.apiBase = "EXTERNAL_URL_REMOVED";
               break;
             case "mistral":
-              this.apiBase = "https://api.mistral.ai/v1/";
+              this.apiBase = "EXTERNAL_URL_REMOVED";
               break;
           }
 

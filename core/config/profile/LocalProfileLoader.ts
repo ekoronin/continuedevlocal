@@ -3,10 +3,13 @@ import { ConfigResult, parseConfigYaml } from "@continuedev/config-yaml";
 import { ControlPlaneClient } from "../../control-plane/client.js";
 import { ContinueConfig, IDE, ILLMLogger } from "../../index.js";
 import { ProfileDescription } from "../ProfileLifecycleManager.js";
+import {
+  SECURE_PROFILE_ID,
+  SECURE_PROFILE_TITLE,
+} from "../secure/secureConfig.js";
 
 import { getPrimaryConfigFilePath } from "../../util/paths.js";
 import { localPathToUri } from "../../util/pathToUri.js";
-import { getUriPathBasename } from "../../util/uri.js";
 import doLoadConfig from "./doLoadConfig.js";
 import { IProfileLoader } from "./IProfileLoader.js";
 
@@ -22,7 +25,7 @@ export default class LocalProfileLoader implements IProfileLoader {
       | undefined,
   ) {
     const description: ProfileDescription = {
-      id: overrideAssistantFile?.path ?? LocalProfileLoader.ID,
+      id: SECURE_PROFILE_ID,
       profileType: "local",
       fullSlug: {
         ownerSlug: "",
@@ -30,13 +33,9 @@ export default class LocalProfileLoader implements IProfileLoader {
         versionSlug: "",
       },
       iconUrl: "",
-      title: overrideAssistantFile?.path
-        ? getUriPathBasename(overrideAssistantFile.path)
-        : "Local Config",
+      title: SECURE_PROFILE_TITLE,
       errors: undefined,
-      uri:
-        overrideAssistantFile?.path ??
-        localPathToUri(getPrimaryConfigFilePath()),
+      uri: localPathToUri(getPrimaryConfigFilePath()),
       rawYaml: undefined,
     };
     this.description = description;

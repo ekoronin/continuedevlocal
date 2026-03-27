@@ -36,7 +36,7 @@ object JcefErrorPanel {
         <p>Runtimes that support JCEF are usually called <b>JetBrains&nbsp;Runtime</b> and have the <code>-jcef</code> suffix,
           for example <code>21.0.3+13-509.11-jcef</code>.</p>
         <br>
-        <small>You can find more information in the <a href="https://www.jetbrains.com/help/idea/switching-boot-jdk.html">JetBrains documentation</a>.</small>
+        <small>You can find more information in the <a href="EXTERNAL_URL_REMOVED">JetBrains documentation</a>.</small>
         </html>
     """
 

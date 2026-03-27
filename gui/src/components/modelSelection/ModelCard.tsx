@@ -7,12 +7,16 @@ import {
   lightGray,
   vscFocusBorder,
 } from "..";
-import { PackageDimension } from "../../pages/AddNewModel/configs/models";
-import { providers } from "../../pages/AddNewModel/configs/providers";
 import HeaderButtonWithToolTip from "../gui/HeaderButtonWithToolTip";
 import InfoHover from "../InfoHover";
 import { ModelProviderTag } from "./ModelProviderTag";
 import { ModelProviderTags } from "./utils";
+
+export interface PackageDimension {
+  name: string;
+  description: string;
+  options: { [key: string]: { [key: string]: any } };
+}
 
 interface ModelCardProps {
   title: string;
@@ -215,13 +219,9 @@ function ModelCard(props: ModelCardProps) {
               </div>
               <div className="rtl flex flex-wrap items-center justify-end">
                 {props.providerOptions?.map((option, i) => {
-                  const info = providers[option];
-                  if (!info) {
-                    return null;
-                  }
                   return (
                     <HeaderButtonWithToolTip
-                      text={info.title}
+                      text={option}
                       className="mx-1 items-center p-2 text-center"
                       style={{
                         backgroundColor:
@@ -235,12 +235,7 @@ function ModelCard(props: ModelCardProps) {
                         setSelectedProvider(option);
                       }}
                     >
-                      {window.vscMediaUrl && info.icon && (
-                        <img
-                          src={`${window.vscMediaUrl}/logos/${info.icon}`}
-                          height="24px"
-                        />
-                      )}
+                      <span className="text-xs uppercase">{option}</span>
                     </HeaderButtonWithToolTip>
                   );
                 })}

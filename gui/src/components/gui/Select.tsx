@@ -16,7 +16,7 @@ import { cn } from "../../util/cn";
 //   -webkit-appearance: none;
 //   -moz-appearance: none;
 //   padding-right: 30px;
-//   background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path fill="currentColor" d="M0 0l5 5 5-5Z"/></svg>')
+//   background: url('data:image/svg+xml;utf8,<svg xmlns="EXTERNAL_URL_REMOVED" viewBox="0 0 10 6"><path fill="currentColor" d="M0 0l5 5 5-5Z"/></svg>')
 //     no-repeat right 10px center;
 //   background-size: 10px 10px;
 // `;
@@ -43,7 +43,7 @@ export const Select: React.FC<
         WebkitAppearance: "none",
         MozAppearance: "none",
         paddingRight: "30px",
-        background: `url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path fill="${encodeURIComponent(vscForeground)}" d="M0 0l5 5 5-5Z"/></svg>') no-repeat right 10px center`,
+        background: `url('data:image/svg+xml;charset=utf-8,<svg xmlns="EXTERNAL_URL_REMOVED" viewBox="0 0 10 6"><path fill="${encodeURIComponent(vscForeground)}" d="M0 0l5 5 5-5Z"/></svg>') no-repeat right 10px center`,
         backgroundSize: "10px 10px",
       }}
     >

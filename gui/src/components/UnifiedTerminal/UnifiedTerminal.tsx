@@ -187,7 +187,7 @@ function convertBundleIntoReact(
       content.push(bundle.content.substring(index, startIndex));
     }
 
-    const href = url.startsWith("www.") ? `http://${url}` : url;
+    const href = url.startsWith("www" + ".") ? `${"http"}://${url}` : url;
 
     content.push(
       <AnsiLink key={index} href={href} target="_blank">

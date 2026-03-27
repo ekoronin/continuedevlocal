@@ -99,7 +99,7 @@ describe("toResponsesInput", () => {
           { type: "text", text: "Look at this image" },
           {
             type: "image_url",
-            image_url: { url: "https://example.com/cat.png", detail: "auto" },
+            image_url: { url: "EXTERNAL_URL_REMOVED", detail: "auto" },
           },
         ],
       },
@@ -139,7 +139,7 @@ describe("toResponsesInput", () => {
           { type: "input_text", text: "Look at this image" },
           {
             type: "input_image",
-            image_url: "https://example.com/cat.png",
+            image_url: "EXTERNAL_URL_REMOVED",
             detail: "auto",
           },
         ],

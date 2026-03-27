@@ -225,10 +225,8 @@ describe("patterns that should NOT be over-sanitized", () => {
 
   describe("complex patterns that mix literal and regex", () => {
     it("should not break URLs with query parameters", () => {
-      const result = prepareQueryForRipgrep(
-        "https://api\\.example\\.com\\?param=\\w+",
-      );
-      expect(result.query).toBe("https://api\\.example\\.com\\?param=\\w+");
+      const result = prepareQueryForRipgrep("EXTERNAL_URL_REMOVED");
+      expect(result.query).toBe("EXTERNAL_URL_REMOVED");
       expect(result.warning).toBeUndefined();
     });
 

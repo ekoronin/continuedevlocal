@@ -23,6 +23,9 @@ describe("MCPOauth", () => {
   let mockIde: any;
   let mockMcpServerId: string;
   let mockMcpServerUrl: string;
+  const primaryServerUrl = "http://localhost:4010/mcp";
+  const secondaryServerUrl = "http://localhost:4020/mcp";
+  const unknownServerUrl = "http://localhost:4030/mcp";
 
   beforeEach(() => {
     // file is present in the core/test directory
@@ -38,7 +41,7 @@ describe("MCPOauth", () => {
     };
 
     mockMcpServerId = "test-server";
-    mockMcpServerUrl = "https://test-server.com";
+    mockMcpServerUrl = primaryServerUrl;
 
     vi.clearAllMocks();
   });
@@ -51,14 +54,14 @@ describe("MCPOauth", () => {
 
   describe("getOauthToken", () => {
     test("should return undefined when no tokens are stored", async () => {
-      const result = await getOauthToken("https://test-server.com", mockIde);
+      const result = await getOauthToken(primaryServerUrl, mockIde);
       expect(result).toBeUndefined();
     });
 
     test("should return access token when tokens are stored", async () => {
       const globalContext = new GlobalContext();
       globalContext.update("mcpOauthStorage", {
-        "https://test-server.com": {
+        [primaryServerUrl]: {
           tokens: {
             access_token: "test-access-token",
             token_type: "Bearer",
@@ -66,20 +69,20 @@ describe("MCPOauth", () => {
         },
       });
 
-      const result = await getOauthToken("https://test-server.com", mockIde);
+      const result = await getOauthToken(primaryServerUrl, mockIde);
       expect(result).toBe("test-access-token");
     });
 
     test("should handle different server URLs independently", async () => {
       const globalContext = new GlobalContext();
       globalContext.update("mcpOauthStorage", {
-        "https://server1.com": {
+        [primaryServerUrl]: {
           tokens: {
             access_token: "token1",
             token_type: "Bearer",
           },
         },
-        "https://server2.com": {
+        [secondaryServerUrl]: {
           tokens: {
             access_token: "token2",
             token_type: "Bearer",
@@ -87,9 +90,9 @@ describe("MCPOauth", () => {
         },
       });
 
-      const result1 = await getOauthToken("https://server1.com", mockIde);
-      const result2 = await getOauthToken("https://server2.com", mockIde);
-      const result3 = await getOauthToken("https://server3.com", mockIde);
+      const result1 = await getOauthToken(primaryServerUrl, mockIde);
+      const result2 = await getOauthToken(secondaryServerUrl, mockIde);
+      const result3 = await getOauthToken(unknownServerUrl, mockIde);
 
       expect(result1).toBe("token1");
       expect(result2).toBe("token2");
@@ -112,7 +115,7 @@ describe("MCPOauth", () => {
       expect(mockAuth).toHaveBeenCalledWith(
         expect.any(Object), // MCPConnectionOauthProvider instance
         {
-          serverUrl: "https://test-server.com",
+          serverUrl: primaryServerUrl,
         },
       );
       expect(result).toBe("AUTHORIZED");
@@ -123,7 +126,7 @@ describe("MCPOauth", () => {
     test("should clear oauth storage for the server", () => {
       const globalContext = new GlobalContext();
       globalContext.update("mcpOauthStorage", {
-        "https://test-server.com": {
+        [primaryServerUrl]: {
           tokens: {
             access_token: "test-access-token",
             token_type: "Bearer",
@@ -134,7 +137,7 @@ describe("MCPOauth", () => {
           },
           codeVerifier: "test-code-verifier",
         },
-        "https://other-server.com": {
+        [secondaryServerUrl]: {
           tokens: {
             access_token: "other-access-token",
             token_type: "Bearer",
@@ -146,7 +149,7 @@ describe("MCPOauth", () => {
 
       const updatedStorage = globalContext.get("mcpOauthStorage");
       expect(updatedStorage).toEqual({
-        "https://other-server.com": {
+        [secondaryServerUrl]: {
           tokens: {
             access_token: "other-access-token",
             token_type: "Bearer",
@@ -158,7 +161,7 @@ describe("MCPOauth", () => {
     test("should handle non-existent server gracefully", () => {
       const globalContext = new GlobalContext();
       globalContext.update("mcpOauthStorage", {
-        "https://other-server.com": {
+        [secondaryServerUrl]: {
           tokens: {
             access_token: "other-access-token",
             token_type: "Bearer",
@@ -170,7 +173,7 @@ describe("MCPOauth", () => {
 
       const updatedStorage = globalContext.get("mcpOauthStorage");
       expect(updatedStorage).toEqual({
-        "https://other-server.com": {
+        [secondaryServerUrl]: {
           tokens: {
             access_token: "other-access-token",
             token_type: "Bearer",
@@ -185,7 +188,7 @@ describe("MCPOauth", () => {
       const vscodeIde = {
         ...mockIde,
         getExternalUri: vi.fn((uri) =>
-          Promise.resolve("https://vscode.dev/redirect"),
+          Promise.resolve("http://localhost:3000"),
         ),
       };
 
@@ -245,8 +248,8 @@ describe("MCPOauth", () => {
 
       // Start two auth flows concurrently
       const [result1, result2] = await Promise.all([
-        performAuth("server-1-id", "https://server1.com", mockIde),
-        performAuth("server-2-id", "https://server2.com", mockIde),
+        performAuth("server-1-id", "EXTERNAL_URL_REMOVED", mockIde),
+        performAuth("server-2-id", "EXTERNAL_URL_REMOVED", mockIde),
       ]);
 
       expect(result1).toBe("AUTHORIZED");

@@ -4,9 +4,9 @@ schema: v1
 
 docs:
   - name: React
-    startUrl: https://react.dev
+    startUrl: EXTERNAL_URL_REMOVED
   - name: React
-    startUrl: https://react.dev
+    startUrl: EXTERNAL_URL_REMOVED
 
 rules:
   - Be humble

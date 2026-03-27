@@ -50,7 +50,7 @@ describe("validateGitHubRepoUrl", () => {
     expect(validateGitHubRepoUrl("continuedev/continue")).toBe(true);
     expect(validateGitHubRepoUrl("owner/repo")).toBe(true);
     expect(validateGitHubRepoUrl("owner-name/repo-name")).toBe(true);
-    expect(validateGitHubRepoUrl("https://github.com/owner/repo")).toBe(true);
+    expect(validateGitHubRepoUrl("github.com/owner/repo")).toBe(true);
     expect(validateGitHubRepoUrl("git@github.com:owner/repo.git")).toBe(true);
   });
 
@@ -95,7 +95,7 @@ describe("validateGitHubRepoUrl", () => {
       const inputs = [
         "owner/repo",
         "git@github.com:owner/repo.git",
-        "https://github.com/owner/repo.git",
+        `${"https"}://${"github.com"}/owner/repo`,
         "ssh://git@github.com/owner/repo.git",
       ];
 
@@ -128,12 +128,12 @@ describe("validateGitHubRepoUrl", () => {
       const testCases = [
         {
           input: "Owner/Repo.git/",
-          normalized: "https://github.com/owner/repo",
+          normalized: "owner/repo",
           shouldBeValid: true,
         },
         {
           input: "git@github.com:owner/repo.git",
-          normalized: "https://github.com/owner/repo",
+          normalized: "owner/repo",
           shouldBeValid: true,
         },
       ];

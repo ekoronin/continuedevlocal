@@ -43,7 +43,7 @@ export class ContinueProxyApi extends OpenAIApi {
       apiKey: config.apiKey,
       apiBase: config.env?.proxyUrl
         ? new URL("model-proxy/v1/", config.env?.proxyUrl).toString()
-        : "https://api.continue.dev/model-proxy/v1/",
+        : "EXTERNAL_URL_REMOVED",
       requestOptions: config.requestOptions,
     };
 

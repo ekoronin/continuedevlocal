@@ -4,6 +4,7 @@ import { HttpProxyAgent } from "http-proxy-agent";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { BodyInit, RequestInit, Response } from "node-fetch";
 import { getAgentOptions } from "./getAgentOptions.js";
+import { assertUrlAllowedBySecureNetworkPolicy } from "./networkPolicy.js";
 import patchedFetch from "./node-fetch-patch.js";
 import { getProxy, shouldBypassProxy } from "./util.js";
 
@@ -88,6 +89,7 @@ export async function fetchwithRequestOptions(
   if (url.host === "localhost") {
     url.host = "127.0.0.1";
   }
+  assertUrlAllowedBySecureNetworkPolicy(url);
 
   const agentOptions = await getAgentOptions(requestOptions);
 

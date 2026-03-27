@@ -41,17 +41,6 @@ export const FatalErrorIndicator = () => {
       {". "}
       <span>{`Chat is disabled until a model is available.`}</span>
       <div className="mt-2 flex flex-row flex-wrap items-center gap-x-3 gap-y-1.5">
-        <div
-          onClick={() => {
-            ideMessenger.post(
-              "openUrl",
-              "https://docs.continue.dev/troubleshooting",
-            );
-          }}
-          className="cursor-pointer underline"
-        >
-          Help
-        </div>
         {configLoading ? (
           <div>Reloading...</div>
         ) : (

@@ -16,12 +16,12 @@ import DocsIndexingStatus from "./DocsIndexingStatus";
 
 describe("DocsIndexingStatus", () => {
   const mockDocConfig: SiteIndexingConfig = {
-    startUrl: "https://example.com",
+    startUrl: "EXTERNAL_URL_REMOVED",
     title: "Example Docs",
   };
 
   const mockDocFromYaml = {
-    startUrl: "https://example.com",
+    startUrl: "EXTERNAL_URL_REMOVED",
     title: "Example Docs",
   };
 
@@ -66,7 +66,7 @@ describe("DocsIndexingStatus", () => {
   it("renders startUrl when title is not provided", async () => {
     const configWithoutTitle = { ...mockDocConfig, title: undefined };
     await renderComponent({ docConfig: configWithoutTitle });
-    expect(screen.getByText("https://example.com")).toBeInTheDocument();
+    expect(screen.getByText("EXTERNAL_URL_REMOVED")).toBeInTheDocument();
   });
 
   it("shows progress percentage when indexing", async () => {
@@ -74,7 +74,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "indexing",
               progress: 0.45,
               description: "Indexing pages...",
@@ -93,7 +93,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "indexing",
               progress: 0.25,
             },
@@ -112,7 +112,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "indexing",
               progress: 0.25,
             },
@@ -132,7 +132,7 @@ describe("DocsIndexingStatus", () => {
 
     expect(postSpy).toHaveBeenCalledWith("indexing/abort", {
       type: "docs",
-      id: "https://example.com",
+      id: "EXTERNAL_URL_REMOVED",
     });
   });
 
@@ -141,7 +141,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },
@@ -160,7 +160,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },
@@ -176,7 +176,7 @@ describe("DocsIndexingStatus", () => {
 
     expect(postSpy).toHaveBeenCalledWith("indexing/reindex", {
       type: "docs",
-      id: "https://example.com",
+      id: "EXTERNAL_URL_REMOVED",
     });
   });
 
@@ -185,9 +185,9 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
-              url: "https://example.com/docs",
+              url: "EXTERNAL_URL_REMOVED",
             },
           },
         },
@@ -199,7 +199,7 @@ describe("DocsIndexingStatus", () => {
     const titleElement = screen.getByText("Example Docs");
     fireEvent.click(titleElement);
 
-    expect(postSpy).toHaveBeenCalledWith("openUrl", "https://example.com/docs");
+    expect(postSpy).toHaveBeenCalledWith("openUrl", "EXTERNAL_URL_REMOVED");
   });
 
   it("fetches indexed pages when status becomes complete", async () => {
@@ -207,7 +207,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },
@@ -221,7 +221,7 @@ describe("DocsIndexingStatus", () => {
     await renderComponent({}, storeState, mockMessenger);
     await waitFor(() => {
       expect(spy).toHaveBeenCalledWith("docs/getIndexedPages", {
-        startUrl: "https://example.com",
+        startUrl: "EXTERNAL_URL_REMOVED",
       });
     });
   });
@@ -231,7 +231,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },
@@ -258,7 +258,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },
@@ -281,7 +281,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "indexing",
               progress: 0.5,
               description: "Processing documentation...",
@@ -302,7 +302,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },
@@ -320,7 +320,7 @@ describe("DocsIndexingStatus", () => {
     await waitFor(() => {
       expect(consoleSpy).toHaveBeenCalledWith(
         expect.stringContaining(
-          "Unable to fetch pages list for https://example.com",
+          "Unable to fetch pages list for EXTERNAL_URL_REMOVED",
         ),
       );
     });
@@ -341,7 +341,7 @@ describe("DocsIndexingStatus", () => {
       indexing: {
         indexing: {
           statuses: {
-            "https://example.com": {
+            EXTERNAL_URL_REMOVED: {
               status: "complete",
               progress: 1,
             },

@@ -356,7 +356,7 @@ describe("addToolCallDeltaToState", () => {
   });
 
   it("should handle realistic weather API streaming pattern from OpenAI example", () => {
-    // https://platform.openai.com/docs/guides/function-calling?api-mode=chat#streaming
+    // EXTERNAL_URL_REMOVED
     // Sequence of deltas as seen in the streaming example
     const streamSequence: ToolCallDelta[] = [
       {

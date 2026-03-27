@@ -494,8 +494,8 @@ declare global {
   // member of the union. This can be done by using the distributive behavior of
   // conditional types in Typescript.
   //
-  // www.typescriptlang.org/docs/handbook/2/conditional-types.html#distributive-conditional-types
-  // https://stackoverflow.com/questions/57103834/typescript-omit-a-property-from-all-interfaces-in-a-union-but-keep-the-union-s
+  // EXTERNAL_HOST_REMOVED
+  // EXTERNAL_URL_REMOVED
   type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
     ? Omit<T, K>
     : never;
@@ -1166,7 +1166,7 @@ declare global {
   
   // config.ts - give users simplified interfaces
   export interface Config {
-    /** If set to true, Continue will collect anonymous usage data to improve the product. If set to false, we will collect nothing. Read here to learn more: https://docs.continue.dev/telemetry */
+    /** If set to true, Continue will collect anonymous usage data to improve the product. If set to false, we will collect nothing. Read here to learn more: EXTERNAL_URL_REMOVED */
     allowAnonymousTelemetry?: boolean;
     /** Each entry in this array will originally be a ModelDescription, the same object from your config.json, but you may add CustomLLMs.
      * A CustomLLM requires you only to define an AsyncGenerator that calls the LLM and yields string updates. You can choose to define either \`streamCompletion\` or \`streamChat\` (or both).

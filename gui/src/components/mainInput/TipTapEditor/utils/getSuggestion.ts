@@ -164,14 +164,9 @@ export function getContextProviderDropdownOptions(
 
     if (contextProviderMatches.length) {
       contextProviderMatches.push({
-        title: "Add more context providers",
+        title: "Context provider list is fixed in this build",
         type: "action",
-        action: () => {
-          ideMessenger.post(
-            "openUrl",
-            "https://docs.continue.dev/customization/context-providers#built-in-context-providers",
-          );
-        },
+        action: () => undefined,
         description: "",
       });
       return contextProviderMatches;

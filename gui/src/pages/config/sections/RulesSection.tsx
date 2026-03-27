@@ -42,6 +42,10 @@ import {
   toggleRuleSetting,
 } from "../../../redux/slices/uiSlice";
 import { fontSize } from "../../../util";
+import {
+  SECURE_BUILD_CONFIGURATION_LOCKED,
+  SECURE_BUILD_LOCKED_ACTION_TOOLTIP,
+} from "../../../util/secureBuild";
 import { ConfigHeader } from "../components/ConfigHeader";
 
 interface PromptCommandWithSlug extends SlashCommandDescWithSource {
@@ -142,9 +146,12 @@ const RuleCard: React.FC<RuleCardProps> = ({ rule }) => {
   );
 
   const isDisabled = policy === "off";
+  const isImmutableRule =
+    !rule.sourceFile ||
+    ["default-chat", "default-agent", "default-plan"].includes(rule.source);
   const openRule = useOpenRule();
   const handleTogglePolicy = () => {
-    if (rule.name) {
+    if (rule.name && !isImmutableRule) {
       dispatch(toggleRuleSetting(rule.name));
     }
   };
@@ -219,6 +226,7 @@ const RuleCard: React.FC<RuleCardProps> = ({ rule }) => {
                   onToggle={() => handleTogglePolicy()}
                   size={10}
                   text=""
+                  disabled={isImmutableRule}
                 />
               </div>
             )}
@@ -226,13 +234,12 @@ const RuleCard: React.FC<RuleCardProps> = ({ rule }) => {
               <HeaderButtonWithToolTip onClick={onClickExpand} text="Expand">
                 <ArrowsPointingOutIcon className="h-3 w-3 text-gray-400" />
               </HeaderButtonWithToolTip>{" "}
-              {rule.source === "default-chat" ||
-              rule.source === "default-agent" ? (
+              {isImmutableRule ? (
                 <HeaderButtonWithToolTip
-                  onClick={() => openRule(rule)}
-                  text="View"
+                  onClick={undefined}
+                  text={SECURE_BUILD_LOCKED_ACTION_TOOLTIP}
                 >
-                  <EyeIcon className="h-3 w-3 text-gray-400" />
+                  <EyeIcon className="h-3 w-3 text-gray-400 opacity-50" />
                 </HeaderButtonWithToolTip>
               ) : (
                 <HeaderButtonWithToolTip
@@ -507,14 +514,24 @@ function RulesSubSection() {
           variant="sm"
           options={globalRulesOptions}
           onOptionClick={handleOptionClick}
-          addButtonTooltip="Add rules"
+          addButtonTooltip={
+            SECURE_BUILD_CONFIGURATION_LOCKED
+              ? SECURE_BUILD_LOCKED_ACTION_TOOLTIP
+              : "Add rules"
+          }
+          disabled={SECURE_BUILD_CONFIGURATION_LOCKED}
         />
       ) : (
         <ConfigHeader
           title="Rules"
           variant="sm"
           onAddClick={() => handleAddRule()}
-          addButtonTooltip="Add rules"
+          addButtonTooltip={
+            SECURE_BUILD_CONFIGURATION_LOCKED
+              ? SECURE_BUILD_LOCKED_ACTION_TOOLTIP
+              : "Add rules"
+          }
+          disabledAddButton={SECURE_BUILD_CONFIGURATION_LOCKED}
         />
       )}
 

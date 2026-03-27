@@ -1,9 +1,7 @@
 import {
   DocumentArrowUpIcon,
-  LinkIcon,
   NumberedListIcon,
   PaintBrushIcon,
-  TableCellsIcon,
 } from "@heroicons/react/24/outline";
 import { useContext, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
@@ -174,59 +172,10 @@ export function HelpSection() {
     <div className="flex flex-col">
       <ConfigHeader title="Help Center" />
       <div className="space-y-6">
-        {/* Resources */}
-        <div>
-          <h3 className="mb-3 text-base font-medium">Resources</h3>
-          <Card className="!p-0">
-            <div className="flex flex-col">
-              <ConfigRow
-                title="Documentation"
-                description="Learn how to configure and use Continue"
-                icon={LinkIcon}
-                onClick={() =>
-                  ideMessenger.post("openUrl", "https://docs.continue.dev/")
-                }
-              />
-
-              <ConfigRow
-                title="Have an issue?"
-                description="Let us know on GitHub and we'll do our best to resolve it"
-                icon={LinkIcon}
-                onClick={() =>
-                  ideMessenger.post(
-                    "openUrl",
-                    "https://github.com/continuedev/continue/issues/new/choose",
-                  )
-                }
-              />
-
-              <ConfigRow
-                title="Join the community!"
-                description="Join us on GitHub Discussions to stay up-to-date on the latest developments"
-                icon={LinkIcon}
-                onClick={() =>
-                  ideMessenger.post(
-                    "openUrl",
-                    "https://github.com/continuedev/continue/discussions",
-                  )
-                }
-              />
-            </div>
-          </Card>
-        </div>
-
-        {/* Tools */}
         <div>
           <h3 className="mb-3 text-base font-medium">Tools</h3>
           <Card className="!p-0">
             <div className="flex flex-col">
-              <ConfigRow
-                title="Token usage"
-                description="Daily token usage across models"
-                icon={TableCellsIcon}
-                onClick={() => navigate(ROUTES.STATS)}
-              />
-
               {currentSession.history.length > 0 &&
                 !currentSession.isStreaming && (
                   <ConfigRow

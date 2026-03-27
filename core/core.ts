@@ -8,7 +8,7 @@ import {
   prevFilepaths,
 } from "./autocomplete/util/openedFilesLruCache";
 import { ConfigHandler } from "./config/ConfigHandler";
-import { addModel, deleteModel } from "./config/util";
+import { deleteModel } from "./config/util";
 import { getAuthUrlForTokenPage } from "./control-plane/auth/index";
 import { getControlPlaneEnv } from "./control-plane/env";
 import { DevDataSqliteDb } from "./data/devdataSqlite";
@@ -51,7 +51,6 @@ import {
 import { ConfigYaml } from "@continuedev/config-yaml";
 import { getDiffFn, GitDiffCache } from "./autocomplete/snippets/gitDiffCache";
 import { stringifyMcpPrompt } from "./commands/slash/mcpSlashCommand";
-import { createNewAssistantFile } from "./config/createNewAssistantFile";
 import {
   isColocatedRulesFile,
   isContinueAgentConfigFile,
@@ -63,10 +62,7 @@ import {
   setupProviderConfig,
   setupQuickstartConfig,
 } from "./config/onboarding";
-import {
-  createNewGlobalRuleFile,
-  createNewWorkspaceBlockFile,
-} from "./config/workspace/workspaceBlocks";
+import { SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE } from "./config/secure/secureConfig";
 import { MCPManagerSingleton } from "./context/mcp/MCPManagerSingleton";
 import { performAuth, removeMCPAuth } from "./context/mcp/MCPOauth";
 import { setMdmLicenseKey } from "./control-plane/mdm/mdm";
@@ -379,11 +375,7 @@ export class Core {
     });
 
     on("config/addModel", (msg) => {
-      const model = msg.data.model;
-      addModel(model, msg.data.role);
-      void this.configHandler.reloadConfig(
-        "Model added (config/addModel message)",
-      );
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/deleteModel", (msg) => {
@@ -402,34 +394,15 @@ export class Core {
     });
 
     on("config/newAssistantFile", async (msg) => {
-      await createNewAssistantFile(this.ide, undefined);
-      await this.configHandler.refreshAll(
-        "Assistant file created (config/newAssistantFile message)",
-      );
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/addLocalWorkspaceBlock", async (msg) => {
-      await createNewWorkspaceBlockFile(
-        this.ide,
-        msg.data.blockType,
-        msg.data.baseFilename,
-      );
-      walkDirCache.invalidate();
-      await this.configHandler.reloadConfig(
-        "Local block created (config/addLocalWorkspaceBlock message)",
-      );
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/addGlobalRule", async (msg) => {
-      try {
-        await createNewGlobalRuleFile(this.ide, msg.data?.baseFilename);
-        walkDirCache.invalidate();
-        await this.configHandler.reloadConfig(
-          "Global rule created (config/addGlobalRule message)",
-        );
-      } catch (error) {
-        throw error;
-      }
+      throw new Error(SECURE_CONFIGURATION_EDITING_DISABLED_MESSAGE);
     });
 
     on("config/deleteRule", async (msg) => {
@@ -1523,7 +1496,7 @@ export class Core {
         //     .then((userSelection) => {
         //       if (userSelection === toastOption) {
         //         void this.ide.openUrl(
-        //           "https://docs.continue.dev/customize/model-roles/embeddings",
+        //           "EXTERNAL_URL_REMOVED",
         //         );
         //       }
         //     });

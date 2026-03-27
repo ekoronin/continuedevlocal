@@ -678,18 +678,11 @@ class VsCodeIde implements IDE {
 
   private getIdeSettingsSync(): IdeSettings {
     const settings = vscode.workspace.getConfiguration(EXTENSION_NAME);
-    const remoteConfigServerUrl = settings.get<string | undefined>(
-      "remoteConfigServerUrl",
-      undefined,
-    );
     const ideSettings: IdeSettings = {
-      remoteConfigServerUrl,
-      remoteConfigSyncPeriod: settings.get<number>(
-        "remoteConfigSyncPeriod",
-        60,
-      ),
-      userToken: settings.get<string>("userToken", ""),
-      continueTestEnvironment: "production",
+      remoteConfigServerUrl: undefined,
+      remoteConfigSyncPeriod: 0,
+      userToken: "",
+      continueTestEnvironment: "none",
       pauseCodebaseIndexOnStart: settings.get<boolean>(
         "pauseCodebaseIndexOnStart",
         false,

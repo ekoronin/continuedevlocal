@@ -7,7 +7,7 @@ import OpenAI from "./OpenAI";
 export class Relace extends OpenAI {
   static providerName = "relace";
   static defaultOptions: Partial<LLMOptions> | undefined = {
-    apiBase: "https://instantapply.endpoint.relace.run/v1/",
+    apiBase: "EXTERNAL_URL_REMOVED",
   };
   protected useOpenAIAdapterFor: (LlmApiRequestType | "*")[] = ["*"];
 

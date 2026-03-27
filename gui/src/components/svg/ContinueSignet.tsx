@@ -21,7 +21,7 @@ export default function ContinueSignet({
       height={height}
       viewBox="0 0 106.67 103.11"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns="EXTERNAL_URL_REMOVED"
       className={className}
     >
       <path

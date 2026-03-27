@@ -47,7 +47,7 @@ describe.skip("ChunkCodebaseIndex", () => {
    * - Currently, it appears that there is a race condition in LanceDB that
    *   requires us to re-open the table connection each time we want to read
    *   from it. Attempting to follow these docs did not resolve the issue:
-   *   https://lancedb.github.io/lancedb/guides/tables/#consistency
+   *   EXTERNAL_URL_REMOVED
    *
    * - We cannot open either the 'dev' or 'main' tag tables ubtil after we
    *   can assume they've been created through `updateIndexAndAwaitGenerator`

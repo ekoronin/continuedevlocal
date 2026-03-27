@@ -5,7 +5,7 @@ export default function Spinner() {
   return (
     <svg
       className="animate-spin-slow h-3.5 w-3.5 text-gray-400"
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns="EXTERNAL_URL_REMOVED"
       fill="none"
       viewBox="0 0 24 24"
     >

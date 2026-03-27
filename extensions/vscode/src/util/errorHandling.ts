@@ -28,9 +28,7 @@ export async function handleLLMError(error: unknown): Promise<boolean> {
     }
 
     vscode.window.showErrorMessage(message, ...options).then((val) => {
-      if (val === "Setup Instructions") {
-        vscode.env.openExternal(vscode.Uri.parse("https://lemonade-server.ai"));
-      } else if (val === "Start Lemonade") {
+      if (val === "Start Lemonade") {
         vscode.commands.executeCommand("continue.startLocalLemonade");
       }
     });
@@ -66,7 +64,9 @@ export async function handleLLMError(error: unknown): Promise<boolean> {
 
   vscode.window.showErrorMessage(message, ...options).then((val) => {
     if (val === "Download Ollama") {
-      vscode.env.openExternal(vscode.Uri.parse("https://ollama.ai/download"));
+      void vscode.window.showInformationMessage(
+        "Install Ollama locally using your approved internal distribution method.",
+      );
     } else if (val === "Start Ollama") {
       vscode.commands.executeCommand("continue.startLocalOllama");
     } else if (val === "Install Model" && "llm" in error) {

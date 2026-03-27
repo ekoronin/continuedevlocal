@@ -6,28 +6,20 @@ import * as toolDefinitions from "./definitions";
 export const getBaseToolDefinitions = () => [
   toolDefinitions.readFileTool,
   toolDefinitions.createNewFileTool,
-  toolDefinitions.runTerminalCommandTool,
   toolDefinitions.globSearchTool,
   toolDefinitions.viewDiffTool,
   toolDefinitions.readCurrentlyOpenFileTool,
   toolDefinitions.lsTool,
   toolDefinitions.createRuleBlock,
-  toolDefinitions.fetchUrlContentTool,
 ];
 
 export const getConfigDependentToolDefinitions = async (
   params: ConfigDependentToolParams,
 ): Promise<Tool[]> => {
-  const { modelName, isSignedIn, enableExperimentalTools, isRemote } = params;
+  const { modelName, enableExperimentalTools, isRemote } = params;
   const tools: Tool[] = [];
 
   tools.push(await toolDefinitions.requestRuleTool(params));
-  tools.push(await toolDefinitions.readSkillTool(params));
-
-  if (isSignedIn) {
-    // Web search is only available for signed-in users
-    tools.push(toolDefinitions.searchWebTool);
-  }
 
   if (enableExperimentalTools) {
     tools.push(
@@ -45,7 +37,7 @@ export const getConfigDependentToolDefinitions = async (
     tools.push(toolDefinitions.singleFindAndReplaceTool);
   }
 
-  // missing support for remote os calls: https://github.com/microsoft/vscode/issues/252269
+  // Remote workspaces do not support all local shell-backed file search behavior.
   if (!isRemote) {
     tools.push(toolDefinitions.grepSearchTool);
   }

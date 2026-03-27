@@ -1,6 +1,7 @@
 import * as os from "node:os";
 
 import * as vscode from "vscode";
+import { getCurrentExtensionVersion } from "./extensionMetadata";
 
 function charIsEscapedAtIndex(index: number, str: string): boolean {
   if (index === 0) {
@@ -156,8 +157,7 @@ export function getMetaKeyName() {
 }
 
 export function getExtensionVersion(): string {
-  const extension = vscode.extensions.getExtension("continue.continue");
-  return extension?.packageJSON.version || "0.1.0";
+  return getCurrentExtensionVersion() || "0.1.0";
 }
 
 export function getvsCodeUriScheme(): string {

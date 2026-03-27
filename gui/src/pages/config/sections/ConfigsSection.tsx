@@ -6,6 +6,10 @@ import { Button, Card, Divider, EmptyState } from "../../../components/ui";
 import { useAuth } from "../../../context/Auth";
 import { IdeMessengerContext } from "../../../context/IdeMessenger";
 import { useAppSelector } from "../../../redux/hooks";
+import {
+  SECURE_BUILD_CONFIGURATION_LOCKED,
+  SECURE_BUILD_LOCKED_ACTION_TOOLTIP,
+} from "../../../util/secureBuild";
 import { ConfigHeader } from "../components/ConfigHeader";
 
 export function ConfigsSection() {
@@ -26,7 +30,12 @@ export function ConfigsSection() {
       <ConfigHeader
         title="Configs"
         onAddClick={handleAddConfig}
-        addButtonTooltip="Add config"
+        addButtonTooltip={
+          SECURE_BUILD_CONFIGURATION_LOCKED
+            ? SECURE_BUILD_LOCKED_ACTION_TOOLTIP
+            : "Add config"
+        }
+        disabledAddButton={SECURE_BUILD_CONFIGURATION_LOCKED}
       />
 
       <Card>

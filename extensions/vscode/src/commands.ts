@@ -730,18 +730,9 @@ const getCommandsMap: (
         false,
       );
 
-      void vscode.window
-        .showInformationMessage(
-          "Your config.json has been converted to the new config.yaml format. If you need to switch back to config.json, you can delete or rename config.yaml.",
-          "Read the docs",
-        )
-        .then(async (selection) => {
-          if (selection === "Read the docs") {
-            await vscode.env.openExternal(
-              vscode.Uri.parse("https://docs.continue.dev/yaml-migration"),
-            );
-          }
-        });
+      void vscode.window.showInformationMessage(
+        "Your config.json has been converted to the new config.yaml format. If you need to switch back to config.json, you can delete or rename config.yaml.",
+      );
     },
     "continue.enterEnterpriseLicenseKey": async () => {
       captureCommandTelemetry("enterEnterpriseLicenseKey");

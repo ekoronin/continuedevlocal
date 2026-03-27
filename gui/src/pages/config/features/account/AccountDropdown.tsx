@@ -1,11 +1,9 @@
 import {
   ArrowRightStartOnRectangleIcon,
-  Cog6ToothIcon,
   UserCircleIcon as UserCircleIconOutline,
 } from "@heroicons/react/24/outline";
 import { UserCircleIcon as UserCircleIconSolid } from "@heroicons/react/24/solid";
 import { isOnPremSession } from "core/control-plane/AuthTypes";
-import { useContext } from "react";
 import { ToolTip } from "../../../../components/gui/Tooltip";
 import {
   Button,
@@ -16,11 +14,9 @@ import {
 } from "../../../../components/ui";
 import { Divider } from "../../../../components/ui/Divider";
 import { useAuth } from "../../../../context/Auth";
-import { IdeMessengerContext } from "../../../../context/IdeMessenger";
 
 export function AccountDropdown() {
   const { session, logout, login } = useAuth();
-  const ideMessenger = useContext(IdeMessengerContext);
 
   if (isOnPremSession(session)) {
     return null;
@@ -79,18 +75,6 @@ export function AccountDropdown() {
                 </div>
                 <Divider />
               </div>
-
-              <ListboxOption
-                onClick={() =>
-                  ideMessenger.post("openUrl", "https://continue.dev/settings")
-                }
-                value="manage-account"
-              >
-                <div className="flex items-center gap-2 py-0.5">
-                  <Cog6ToothIcon className="h-3.5 w-3.5" />
-                  <span>Manage Account</span>
-                </div>
-              </ListboxOption>
 
               <ListboxOption onClick={logout} value="logout">
                 <div className="flex items-center gap-2 py-0.5">

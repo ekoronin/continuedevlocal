@@ -97,7 +97,7 @@ const DEFAULT_CONFIG: AppConfig = {
   maxProjectsPerUser: 5,
   defaultPriority: "medium",
   enableNotifications: true,
-  serverUrl: "https://api.example.com/v1",
+  serverUrl: "EXTERNAL_URL_REMOVED",
 };
 
 // ===== UTILITIES =====

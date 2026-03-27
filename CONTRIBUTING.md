@@ -38,14 +38,14 @@
 
 ## 👋 Continue Contribution Ideas
 
-[This GitHub project board](https://github.com/orgs/continuedev/projects/2) is a list of ideas for how you can
+[This GitHub project board](EXTERNAL_URL_REMOVED) is a list of ideas for how you can
 contribute to Continue. These aren't the only ways, but are a great starting point if you are new to the project. You
 can also browse the list
-of [good first issues](https://github.com/continuedev/continue/issues?q=is:issue%20state:open%20label:good-first-issue).
+of [good first issues](EXTERNAL_URL_REMOVED).
 
 ## 🐛 Report Bugs
 
-If you find a bug, please [create an issue](https://github.com/continuedev/continue/issues) to report it! A great bug
+If you find a bug, please [create an issue](EXTERNAL_URL_REMOVED) to report it! A great bug
 report includes:
 
 - A description of the bug
@@ -62,16 +62,16 @@ an enhancement are:
 - Create an issue
 
   - First, check whether a similar proposal has already been made
-  - If not, [create an issue](https://github.com/continuedev/continue/issues)
+  - If not, [create an issue](EXTERNAL_URL_REMOVED)
   - Please describe the enhancement in as much detail as you can, and why it would be useful
 
-- Join the [GitHub Discussions](https://github.com/continuedev/continue/discussions) and tell us about your idea
+- Join the [GitHub Discussions](EXTERNAL_URL_REMOVED) and tell us about your idea
 
 ## 📖 Updating / Improving Documentation
 
 Continue is continuously improving, but a feature isn't complete until it is reflected in the documentation! If you see
 something out-of-date or missing, you can help by clicking "Edit this page" at the bottom of any page
-on [docs.continue.dev](https://docs.continue.dev).
+on [docs.continue.dev](EXTERNAL_URL_REMOVED).
 
 ### Running the Documentation Server Locally
 
@@ -116,7 +116,7 @@ process as welcoming and straightforward as possible.
 #### Pre-requisites
 
 You should have Node.js version 20.19.0 (LTS) or higher installed. You can get it
-on [nodejs.org](https://nodejs.org/en/download) or, if you are using NVM (Node Version Manager), you can set the correct
+on [nodejs.org](EXTERNAL_URL_REMOVED) or, if you are using NVM (Node Version Manager), you can set the correct
 version of Node.js for this project by running the following command in the root of the project:
 
 ```bash
@@ -131,9 +131,9 @@ npm i -g vite
 
 #### Fork the Continue Repository
 
-1. Go to the [Continue GitHub repository](https://github.com/continuedev/continue) and fork it to your GitHub account.
+1. Go to the [Continue GitHub repository](EXTERNAL_URL_REMOVED) and fork it to your GitHub account.
 
-2. Clone your forked repository to your local machine. Use: `git clone https://github.com/YOUR_USERNAME/continue.git`
+2. Clone your forked repository to your local machine. Use: `git clone EXTERNAL_URL_REMOVED
 
 3. Navigate to the cloned directory and make sure you are on the main branch. Create your feature/fix branch from there,
    like so: `git checkout -b 123-my-feature-branch`
@@ -181,7 +181,7 @@ in [preview.yaml](./.github/workflows/preview.yaml), which builds and releases a
 a release has been sufficiently tested, we will create a new release titled `v1.2.x-vscode`, triggering a similar
 workflow in [main.yaml](./.github/workflows/main.yaml), which will build and release a main release of the VS Code
 extension. Any hotfixes can be made by creating a feature branch from the tag for the release in question. This workflow
-is well explained by <http://releaseflow.org>.
+is well explained by <EXTERNAL_URL_REMOVED>.
 
 ### What makes a good PR?
 
@@ -192,12 +192,12 @@ To keep the Continue codebase clean and maintainable, we expect the following fr
 - Keep changes focused. Multiple unrelated fixes should be opened as separate PRs
 - Write or update tests for new functionality
 - Update relevant documentation in the `docs` folder
-- **For new features**: Include a short screen recording or screenshot demonstrating the new functionality. This makes it much easier for us as contributors to review and understand your changes. See [this PR](https://github.com/continuedev/continue/pull/6455) as a good example
+- **For new features**: Include a short screen recording or screenshot demonstrating the new functionality. This makes it much easier for us as contributors to review and understand your changes. See [this PR](EXTERNAL_URL_REMOVED) as a good example
 - Open a PR against the `main` branch. Make sure to fill in the PR template
 
 ### Formatting
 
-Continue uses [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to format
+Continue uses [Prettier](EXTERNAL_URL_REMOVED) to format
 JavaScript/TypeScript. Please install the Prettier extension in VS Code and enable "Format on Save" in your settings.
 
 ### Theme Colors
@@ -206,12 +206,12 @@ Continue has a set of named theme colors that we map to extension colors and tai
 
 Guidelines for using theme colors:
 
-- Use Tailwind colors whenever possible. If developing in VS Code, download the [Tailwind CSS Intellisense extension](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) for great suggestions
+- Use Tailwind colors whenever possible. If developing in VS Code, download the [Tailwind CSS Intellisense extension](EXTERNAL_URL_REMOVED) for great suggestions
 - Avoid using any explicit classes and CSS variables outside the theme (e.g. `text-yellow-400`)
 
 Guidelines for adding/updating theme colors:
 
-- Choose sensible VS Code variables to add/update in [gui/src/styles/theme.ts](gui/src/styles/theme.ts) (see [here](https://code.visualstudio.com/api/references/theme-color) and [here](https://www.notion.so/1fa1d55165f78097b551e3bc296fcf76?pvs=25) for inspiration)
+- Choose sensible VS Code variables to add/update in [gui/src/styles/theme.ts](gui/src/styles/theme.ts) (see [here](EXTERNAL_URL_REMOVED) and [here](EXTERNAL_URL_REMOVED) for inspiration)
 - Choose sensible JetBrains named colors to add/update in `GetTheme.kt` (flagship LLMs can give you good suggestions to try)
 - Update `tailwind.config.js` if needed
 - Use the Theme Test Page to check colors. This can be accessed by going to `Settings` -> `Help` -> `Theme Test Page` in dev/debug mode.
@@ -233,7 +233,7 @@ When contributing, please update or create the appropriate tests to help verify 
 
 ### Getting Help
 
-Join the [GitHub Discussions](https://github.com/continuedev/continue/discussions) to engage with maintainers and other contributors.
+Join the [GitHub Discussions](EXTERNAL_URL_REMOVED) to engage with maintainers and other contributors.
 
 ## Contributing New LLM Providers/Models
 
@@ -241,7 +241,7 @@ Join the [GitHub Discussions](https://github.com/continuedev/continue/discussion
 
 Continue has support for more than a dozen different LLM "providers", making it easy to use models running on OpenAI,
 Ollama, Together, LM Studio, Msty, and more. You can find all of the existing
-providers [here](https://github.com/continuedev/continue/tree/main/core/llm/llms), and if you see one missing, you can
+providers [here](EXTERNAL_URL_REMOVED), and if you see one missing, you can
 add it with the following steps:
 
 1. Create a new file in the `core/llm/llms` directory. The name of the file should be the name of the provider, and it
@@ -271,7 +271,7 @@ model:
   translation from Continue's model name (the one you added to `index.d.ts`) and the model string for each of these
   providers: [Ollama](./core/llm/llms/Ollama.ts), [Together](./core/llm/llms/Together.ts),
   and [Replicate](./core/llm/llms/Replicate.ts). You can find their full model lists
-  here: [Ollama](https://ollama.ai/library), [Together](https://docs.together.ai/docs/inference-models), [Replicate](https://replicate.com/collections/streaming-language-models).
+  here: [Ollama](EXTERNAL_URL_REMOVED), [Together](EXTERNAL_URL_REMOVED), [Replicate](EXTERNAL_URL_REMOVED).
 - [Prompt Templates](./core/llm/autodetect.ts) - In this file you'll find the `autodetectTemplateType` function. Make
   sure that for the model name you just added, this function returns the correct template type. This is assuming that
   the chat template for that model is already built in Continue. If not, you will have to add the template type and

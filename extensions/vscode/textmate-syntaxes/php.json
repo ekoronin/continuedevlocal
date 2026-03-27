@@ -202,7 +202,7 @@
               "name": "punctuation.definition.comment.php"
             }
           },
-          "comment": "This now only highlights a docblock if the first line contains only /**\n\t\t\t\t\t\t\t\t- this is to stop highlighting everything as invalid when people do comment banners with /******** ...\n\t\t\t\t\t\t\t\t- Now matches /**#@+ too - used for docblock templates: http://manual.phpdoc.org/HTMLframesConverter/default/phpDocumentor/tutorial_phpDocumentor.howto.pkg.html#basics.docblocktemplate",
+          "comment": "This now only highlights a docblock if the first line contains only /**\n\t\t\t\t\t\t\t\t- this is to stop highlighting everything as invalid when people do comment banners with /******** ...\n\t\t\t\t\t\t\t\t- Now matches /**#@+ too - used for docblock templates: EXTERNAL_URL_REMOVED",
           "end": "\\*/",
           "name": "comment.block.documentation.phpdoc.php",
           "patterns": [
@@ -891,7 +891,7 @@
       ]
     },
     "interpolation": {
-      "comment": "http://www.php.net/manual/en/language.types.string.php#language.types.string.parsing",
+      "comment": "EXTERNAL_URL_REMOVED",
       "patterns": [
         {
           "match": "\\\\[0-7]{1,3}",

@@ -16,9 +16,9 @@ describe("OpenAI Adapter Tests", () => {
     config: {
       provider: "openai",
       apiKey: "test-api-key",
-      apiBase: "https://api.openai.com/v1/",
+      apiBase: "EXTERNAL_URL_REMOVED",
     },
-    expectedApiBase: "https://api.openai.com/v1/",
+    expectedApiBase: "EXTERNAL_URL_REMOVED",
     customHeaders: {
       authorization: "Bearer test-api-key",
       "content-type": "application/json",

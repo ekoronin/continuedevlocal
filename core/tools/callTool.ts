@@ -147,7 +147,7 @@ async function callToolFromUri(
             icon: extras.tool.faviconUrl,
           });
         } else if (item.type === "resource") {
-          // TODO resource change subscribers https://modelcontextprotocol.io/docs/concepts/resources
+          // TODO resource change subscribers EXTERNAL_URL_REMOVED
           if (item.resource?.blob) {
             contextItems.push({
               name: extras.tool.displayTitle,

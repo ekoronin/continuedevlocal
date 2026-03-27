@@ -143,6 +143,6 @@ uses: continuedev/continue/actions/general-review@main
 
 For issues or questions:
 
-- [Continue Documentation](https://docs.continue.dev)
-- [GitHub Issues](https://github.com/continuedev/continue/issues)
-- [GitHub Discussions](https://github.com/continuedev/continue/discussions)
+- [Continue Documentation](EXTERNAL_URL_REMOVED)
+- [GitHub Issues](EXTERNAL_URL_REMOVED)
+- [GitHub Discussions](EXTERNAL_URL_REMOVED)

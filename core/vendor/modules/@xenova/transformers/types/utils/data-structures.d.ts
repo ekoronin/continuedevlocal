@@ -12,8 +12,8 @@
  * children of node `i` are located at indices `2i + 1` and `2i + 2`, respectively.
  *
  * Adapted from the following sources:
- * - https://stackoverflow.com/a/42919752/13989043 (original)
- * - https://github.com/belladoreai/llama-tokenizer-js (minor improvements)
+ * - EXTERNAL_URL_REMOVED (original)
+ * - EXTERNAL_URL_REMOVED (minor improvements)
  */
 export class PriorityQueue {
   /**

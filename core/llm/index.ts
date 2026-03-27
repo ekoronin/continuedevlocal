@@ -451,11 +451,11 @@ export abstract class BaseLLM implements ILLM {
     ) {
       if (resp.url.includes("codestral.mistral.ai")) {
         return new Error(
-          "You are using a Mistral API key, which is not compatible with the Codestral API. Please either obtain a Codestral API key, or use the Mistral API by setting 'apiBase' to 'https://api.mistral.ai/v1' in config.json.",
+          "You are using a Mistral API key, which is not compatible with the Codestral API. Please either obtain a Codestral API key, or use the Mistral API by setting 'apiBase' to 'EXTERNAL_URL_REMOVED in config.json.",
         );
       } else {
         return new Error(
-          "You are using a Codestral API key, which is not compatible with the Mistral API. Please either obtain a Mistral API key, or use the the Codestral API by setting 'apiBase' to 'https://codestral.mistral.ai/v1' in config.json.",
+          "You are using a Codestral API key, which is not compatible with the Mistral API. Please either obtain a Mistral API key, or use the the Codestral API by setting 'apiBase' to 'EXTERNAL_URL_REMOVED in config.json.",
         );
       }
     }
@@ -527,7 +527,7 @@ export abstract class BaseLLM implements ILLM {
             if (process.platform === "linux") {
               // On Linux, isLemonadeInstalled checks if it's running (via health endpoint)
               message =
-                "Unable to connect to local Lemonade instance. Please ensure Lemonade is running. Visit http://lemonade-server.ai for setup instructions.";
+                "Unable to connect to local Lemonade instance. Please ensure Lemonade is running. Visit EXTERNAL_URL_REMOVED for setup instructions.";
             } else {
               // On Windows, we can check if it's installed
               message = isInstalled
@@ -996,8 +996,8 @@ export abstract class BaseLLM implements ILLM {
   ): CompletionOptions {
     // As of 01/14/25 streaming is currently not available with o1
     // See these threads:
-    // - https://github.com/continuedev/continue/issues/3698
-    // - https://community.openai.com/t/streaming-support-for-o1-o1-2024-12-17-resulting-in-400-unsupported-value/1085043
+    // - EXTERNAL_URL_REMOVED
+    // - EXTERNAL_URL_REMOVED
     if (completionOptions.model === "o1") {
       completionOptions.stream = false;
     }
@@ -1340,7 +1340,7 @@ export abstract class BaseLLM implements ILLM {
       }
     }
     /*
-  TODO: According to: https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking
+  TODO: According to: EXTERNAL_URL_REMOVED
   During tool use, you must pass thinking and redacted_thinking blocks back to the API,
   and you must include the complete unmodified block back to the API. This is critical
   for maintaining the model's reasoning flow and conversation integrity.

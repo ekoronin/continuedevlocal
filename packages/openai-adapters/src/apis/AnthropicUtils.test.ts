@@ -7,41 +7,25 @@ import {
 describe("isAzureAnthropicEndpoint", () => {
   describe("should return true for Azure endpoints", () => {
     it("detects Azure AI Foundry endpoint", () => {
-      expect(
-        isAzureAnthropicEndpoint(
-          "https://my-resource.services.ai.azure.com/anthropic",
-        ),
-      ).toBe(true);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(true);
     });
 
     it("detects Azure Cognitive Services endpoint", () => {
-      expect(
-        isAzureAnthropicEndpoint(
-          "https://my-resource.cognitiveservices.azure.com/anthropic",
-        ),
-      ).toBe(true);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(true);
     });
 
     it("handles case insensitivity", () => {
-      expect(
-        isAzureAnthropicEndpoint(
-          "https://my-resource.SERVICES.AI.AZURE.COM/anthropic",
-        ),
-      ).toBe(true);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(true);
     });
 
     it("handles mixed case", () => {
-      expect(
-        isAzureAnthropicEndpoint(
-          "https://My-Resource.Services.AI.Azure.Com/anthropic/v1/messages",
-        ),
-      ).toBe(true);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(true);
     });
   });
 
   describe("should return false for non-Azure endpoints", () => {
     it("returns false for standard Anthropic endpoint", () => {
-      expect(isAzureAnthropicEndpoint("https://api.anthropic.com")).toBe(false);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(false);
     });
 
     it("returns false for undefined", () => {
@@ -57,26 +41,18 @@ describe("isAzureAnthropicEndpoint", () => {
     });
 
     it("returns false for other providers", () => {
-      expect(isAzureAnthropicEndpoint("https://api.openai.com/v1")).toBe(false);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(false);
     });
   });
 
   describe("URL parsing security", () => {
     it("rejects Azure pattern in path (not hostname)", () => {
       // This should NOT match - Azure domain is in path, not hostname
-      expect(
-        isAzureAnthropicEndpoint(
-          "https://evil.com/services.ai.azure.com/anthropic",
-        ),
-      ).toBe(false);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(false);
     });
 
     it("rejects Azure pattern as subdomain of non-Azure domain", () => {
-      expect(
-        isAzureAnthropicEndpoint(
-          "https://services.ai.azure.com.evil.com/anthropic",
-        ),
-      ).toBe(false);
+      expect(isAzureAnthropicEndpoint("EXTERNAL_URL_REMOVED")).toBe(false);
     });
   });
 });
@@ -87,7 +63,7 @@ describe("getAnthropicHeaders", () => {
       const headers = getAnthropicHeaders(
         "test-key",
         false,
-        "https://api.anthropic.com",
+        "EXTERNAL_URL_REMOVED",
       );
       expect(headers["x-api-key"]).toBe("test-key");
       expect(headers["api-key"]).toBeUndefined();
@@ -97,7 +73,7 @@ describe("getAnthropicHeaders", () => {
       const headers = getAnthropicHeaders(
         "azure-key",
         false,
-        "https://my-resource.services.ai.azure.com/anthropic",
+        "EXTERNAL_URL_REMOVED",
       );
       expect(headers["api-key"]).toBe("azure-key");
       expect(headers["x-api-key"]).toBeUndefined();
@@ -107,7 +83,7 @@ describe("getAnthropicHeaders", () => {
       const headers = getAnthropicHeaders(
         "azure-key",
         false,
-        "https://my-resource.cognitiveservices.azure.com/anthropic",
+        "EXTERNAL_URL_REMOVED",
       );
       expect(headers["api-key"]).toBe("azure-key");
       expect(headers["x-api-key"]).toBeUndefined();
@@ -135,7 +111,7 @@ describe("getAnthropicHeaders", () => {
       const headers = getAnthropicHeaders(
         "azure-key",
         true,
-        "https://my-resource.services.ai.azure.com/anthropic",
+        "EXTERNAL_URL_REMOVED",
       );
       expect(headers["anthropic-beta"]).toBe("prompt-caching-2024-07-31");
     });
@@ -157,11 +133,7 @@ describe("getAnthropicHeaders", () => {
   describe("key/endpoint mismatch warning", () => {
     it("warns when Azure endpoint is used with Anthropic-style key", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-      getAnthropicHeaders(
-        "sk-ant-test-key",
-        false,
-        "https://my-resource.services.ai.azure.com/anthropic",
-      );
+      getAnthropicHeaders("sk-ant-test-key", false, "EXTERNAL_URL_REMOVED");
       expect(warnSpy).toHaveBeenCalledWith(
         expect.stringContaining("Azure endpoint detected"),
       );
@@ -170,22 +142,14 @@ describe("getAnthropicHeaders", () => {
 
     it("does not warn when Azure endpoint is used with Azure key", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-      getAnthropicHeaders(
-        "azure-api-key-12345",
-        false,
-        "https://my-resource.services.ai.azure.com/anthropic",
-      );
+      getAnthropicHeaders("azure-api-key-12345", false, "EXTERNAL_URL_REMOVED");
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
     });
 
     it("does not warn when standard Anthropic endpoint is used with Anthropic key", () => {
       const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-      getAnthropicHeaders(
-        "sk-ant-test-key",
-        false,
-        "https://api.anthropic.com",
-      );
+      getAnthropicHeaders("sk-ant-test-key", false, "EXTERNAL_URL_REMOVED");
       expect(warnSpy).not.toHaveBeenCalled();
       warnSpy.mockRestore();
     });

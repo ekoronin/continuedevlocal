@@ -37,13 +37,13 @@ class ContinueAuthService {
     private fun getControlPlaneUrl(): String {
         val env = service<ContinueExtensionSettings>().continueState.continueTestEnvironment;
         when (env) {
-            "none" -> return "https://control-plane-api-service-i3dqylpbqa-uc.a.run.app"
+            "none" -> return "EXTERNAL_URL_REMOVED"
             "local" -> return "http://localhost:3001"
-            "production" -> return "https://api.continue.dev"
-            "test" -> return "https://api-test.continue.dev"
+            "production" -> return "EXTERNAL_URL_REMOVED"
+            "test" -> return "EXTERNAL_URL_REMOVED"
         }
 
-        return "https://control-plane-api-service-i3dqylpbqa-uc.a.run.app"
+        return "EXTERNAL_URL_REMOVED"
     }
 
     init {

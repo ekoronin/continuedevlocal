@@ -59,7 +59,7 @@ function setupMockFetch(mockResponse?: any, mockStream?: any[]) {
 }
 
 function setupReadableStreamPolyfill() {
-  // This can be removed if https://github.com/nodejs/undici/issues/2888 is resolved
+  // This can be removed if EXTERNAL_URL_REMOVED is resolved
   // @ts-ignore
   const originalFrom = ReadableStream.from;
   // @ts-ignore

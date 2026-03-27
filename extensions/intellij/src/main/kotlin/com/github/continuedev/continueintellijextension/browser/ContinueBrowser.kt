@@ -133,7 +133,7 @@ class ContinueBrowser(
     private companion object {
 
         private fun getGuiUrl() =
-            System.getenv("GUI_URL") ?: "http://continue/index.html"
+            System.getenv("GUI_URL") ?: "EXTERNAL_URL_REMOVED"
 
     }
 

@@ -5,7 +5,7 @@ import OpenAI from "./OpenAI.js";
 class zAI extends OpenAI {
   static providerName = "zAI";
   static defaultOptions: Partial<LLMOptions> = {
-    apiBase: "https://api.z.ai/api/paas/v4/",
+    apiBase: "EXTERNAL_URL_REMOVED",
     useLegacyCompletionsEndpoint: false,
   };
 }

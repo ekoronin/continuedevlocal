@@ -40,7 +40,7 @@ class Anthropic extends BaseLLM {
       model: "claude-sonnet-4-6",
       maxTokens: 8192,
     },
-    apiBase: "https://api.anthropic.com/v1/",
+    apiBase: "EXTERNAL_URL_REMOVED",
   };
 
   private convertToolToAnthropicTool(tool: Tool): AnthropicTool {
@@ -309,7 +309,7 @@ class Anthropic extends BaseLLM {
     };
 
     for await (const event of streamSse(response)) {
-      // https://docs.anthropic.com/en/api/messages-streaming#event-types
+      // EXTERNAL_URL_REMOVED
       const rawEvent = event as RawMessageStreamEvent;
       switch (event.type) {
         case "message_start":
@@ -344,7 +344,7 @@ class Anthropic extends BaseLLM {
           }
           break;
         case "content_block_delta":
-          // https://docs.anthropic.com/en/api/messages-streaming#delta-types
+          // EXTERNAL_URL_REMOVED
           const blockDeltaEvent = rawEvent as RawContentBlockDeltaEvent;
           switch (blockDeltaEvent.delta.type) {
             case "text_delta":
